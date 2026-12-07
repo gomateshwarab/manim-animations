@@ -18,7 +18,7 @@ class Holonomy(ThreeDScene):
         ivory, white, wire_color = "#F7F4E9", "#F0F3FA", "#64758F"
 
         R = 2.4                       # drawn radius of the unit sphere
-        PHI, THETA = 62 * DEGREES, 38 * DEGREES
+        PHI, THETA = 62 * DEGREES, 26 * DEGREES
         self.set_camera_orientation(phi=PHI, theta=THETA)
         view = np.array([np.sin(PHI) * np.cos(THETA),
                          np.sin(PHI) * np.sin(THETA), np.cos(PHI)])
@@ -124,11 +124,11 @@ class Holonomy(ThreeDScene):
         ])
 
         # ---------- arrows drawn as flat glyphs that always face the camera ----------
-        def arrow_points(base, direction, length=0.62):
+        def arrow_points(base, direction, length=0.78):
             u = unit(direction)
             side = np.cross(u, view)
             side = unit(side) if np.linalg.norm(side) > 1e-6 else unit(np.cross(u, OUT))
-            tip_len, tip_w = 0.16, 0.075
+            tip_len, tip_w = 0.19, 0.085
             end = base + length * u
             neck = end - tip_len * u
             return base, neck, end, neck + tip_w * side, neck - tip_w * side
@@ -236,10 +236,10 @@ class Holonomy(ThreeDScene):
         self.wait(0.8)
 
         # s06 | 23–28: home, compare the start and the finish arrows.
-        arc_r = 0.42
+        arc_r = 0.30
         angle_arc = ParametricFunction(
             lambda t: A * 1.002 + arc_r * (np.cos(t) * OUT + np.sin(t) * DOWN),
-            t_range=[0, PI / 2], color=gold, stroke_width=2.6).set_z_index(8)
+            t_range=[0, PI / 2], color=gold, stroke_width=2.2).set_z_index(6)
         self.play(replace(carry_head, home_head, 0.6),
                   replace(leg3, home_cap, 0.6),
                   start_mark[0].animate.set_stroke(opacity=1.0),
