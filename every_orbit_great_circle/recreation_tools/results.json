@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-08",
+  "manim": "0.20.1",
+  "cores": 2,
+  "duration_s": 166.4,
+  "frames": 9984,
+  "width": 1920,
+  "height": 1080,
+  "master_fps": 60,
+  "master_mb": 23.560409,
+  "repo_mp4_mb": 10.647185,
+  "t_ab_min": 18.213267544905346,
+  "t_c_min": 6.886732455094656,
+  "total_min": 25.1,
+  "decode_errors": 0,
+  "sha256": "f1da1535081adc8483fb3210263267312bad560bad6d48a992d043328d7cde94",
+  "tests": "9 passed",
+  "comparison": [
+    [
+      "Production request",
+      "Markdown page",
+      "Generated from prompt.txt",
+      "Byte-identical"
+    ],
+    [
+      "Manim source (SHA-256)",
+      "f1da1535081adc84...",
+      "f1da1535081adc84...",
+      "Same"
+    ],
+    [
+      "Stage outputs 01 to 06",
+      "Checked by the harness",
+      "All 6 valid, static check passed",
+      "Same result"
+    ],
+    [
+      "Master movie",
+      "166.4 s, 9,984 frames, 1920 x 1080, 60 fps",
+      "166.4 s, 9,984 frames, 1920 x 1080, 60 fps",
+      "Same"
+    ],
+    [
+      "Repository movie",
+      "166.4 s, 4,992 frames, 1920 x 1080, 30 fps, 9.1 MB",
+      "166.4 s, 4,992 frames, 1920 x 1080, 30 fps, 10.6 MB",
+      "Same format; size depends on CRF"
+    ],
+    [
+      "Preview GIF",
+      "600 x 338, 236 frames, 23.6 s, 4.6 MB",
+      "600 x 338, 236 frames, 23.6 s, 5.5 MB",
+      "Same"
+    ],
+    [
+      "Contact sheet",
+      "1932 x 818, 12 tiles",
+      "1932 x 818, 12 tiles",
+      "Same"
+    ],
+    [
+      "Poster",
+      "1280 x 720, frame at 157.8 s",
+      "1280 x 720, frame at 157.8 s",
+      "Same"
+    ],
+    [
+      "Frame comparison (30 fps copies)",
+      "-",
+      "SSIM mean 0.982, minimum 0.957 (all 4,992 frames above 0.95)",
+      "Same picture; small text and compression differences"
+    ],
+    [
+      "README.md",
+      "Render facts of 2026-09-25",
+      "Render facts of this render",
+      "Same structure and links"
+    ]
+  ]
+}

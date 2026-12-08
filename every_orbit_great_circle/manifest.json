@@ -1,0 +1,61 @@
+{
+  "run_id": "20261208-recreation-every-orbit-is-a-great-circle",
+  "recreates": "20260925-161931-every-orbit-is-a-great-circle",
+  "check_run": "20261208-112021-every-kepler-orbit-is-secretly-a-great-circle-st",
+  "prompt": "Every Kepler orbit is secretly a great circle. Start from Hamilton's hodograph: a planet's velocity vectors, placed tail to tail, always trace a perfect circle, even though its position traces an ellipse. Then show a family of orbits with the same energy (same long axis, different eccentricities): their velocity circles all pass through the same two points. Lift the velocity plane onto a sphere by stereographic projection and every one of those circles becomes a great circle hinged on those two points. Eccentricity turns out to be a tilt angle (e = sin alpha), a head-on fall toward the star passes through the north pole, and rotating the sphere turns one orbit into another of the same energy (Moser 1970; Fock 1935 found the four-dimensional version, which explains hydrogen's n^2 degeneracy). Planets must move with true Kepler timing and every number on screen must be exact.\n\nArt direction: an orrery at night. Ink-dark stage, brass and ivory linework, a lit glass sphere with Fresnel rim light and a soft specular highlight, great circles that dim when they pass behind the glass, a glowing star, planets with fading comet trails, a quiet starfield. Stunning 3D realism with the Mythos palette as the cast list.",
+  "model": "none (stage artifacts reused from the original run)",
+  "command": "scripts/operate_mythos_chain.py (check only) + direct Manim render",
+  "schema_version": 2,
+  "artifacts": {
+    "intent": "01_intent.json",
+    "knowledge_map": "02_knowledge_map.json",
+    "curriculum": "03_curriculum.json",
+    "math_dossier": "04_math_dossier.json",
+    "shot_list": "05_shot_list.json",
+    "scene_spec": "06_scene_spec.json",
+    "scene": "mythos_scene.py",
+    "manifest": "manifest.json",
+    "validation": "validation.json"
+  },
+  "status": {
+    "validation": "complete",
+    "render": "complete"
+  },
+  "static_check": {
+    "passed": true,
+    "detail": null
+  },
+  "tests": "tests/test_every_orbit_great_circle.py: 9 passed",
+  "renders": [
+    {
+      "quality": "h",
+      "resolution": "1920x1080",
+      "fps": 60,
+      "exit_code": 0,
+      "where": "Linux container (2 cores), Manim CE 0.20.1, Cairo",
+      "slices": [
+        "-n 0,79 and -n 80,99 in parallel (18.2 min)",
+        "-n 100,999 (6.9 min)"
+      ],
+      "joined": "ffmpeg concat demuxer, stream copy",
+      "master": "every_orbit_great_circle_1080p60.mp4",
+      "duration_seconds": 166.4,
+      "frames": 9984,
+      "decode_errors": 0
+    }
+  ],
+  "comparison_with_original": {
+    "source_sha256_equal": true,
+    "ssim_mean_30fps": 0.9823,
+    "ssim_min_30fps": 0.9568
+  },
+  "outputs": {
+    "master_1080p60": "every_orbit_great_circle_1080p60.mp4",
+    "repo_mp4_1080p30": "docs/showcase/assets/every-orbit-great-circle.mp4",
+    "repo_gif": "docs/showcase/assets/every-orbit-great-circle.gif",
+    "poster": "docs/showcase/assets/every-orbit-great-circle-poster.png",
+    "contact_sheet": "docs/showcase/assets/every-orbit-great-circle-contact-sheet.png",
+    "example_scene": "examples/mythos/every_orbit_great_circle.py"
+  },
+  "completed_utc": "2026-12-08T11:51:23+00:00"
+}

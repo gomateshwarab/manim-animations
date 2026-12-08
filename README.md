@@ -1,6 +1,6 @@
 # Manim animations
 
-Four short math films made with [Manim Community Edition](https://www.manim.community/).
+Five math films made with [Manim Community Edition](https://www.manim.community/).
 
 | Folder | Film | What it shows |
 | --- | --- | --- |
@@ -8,12 +8,15 @@ Four short math films made with [Manim Community Edition](https://www.manim.comm
 | `the_third_side/` | The Third Side | The diagonal of a 3 × 4 × 6 box: floor diagonal √25 = 5, then L = √61 ≈ 7.81. From `examples/sol/the_third_side.py` in [HarleyCoops/Math-To-Manim](https://github.com/HarleyCoops/Math-To-Manim) (MIT; see `the_third_side/LICENSE-Math-To-Manim`), with the font changed from Segoe UI to Inter. |
 | `holonomy/` | Holonomy | An arrow carried around one octant of a sphere, never turned, comes home turned by 90° = ∬ K dA = π/2 (Gauss–Bonnet); on flat paper it comes home unchanged. Written from scratch in the style of The Third Side, after the Holonomy showcase in Math-To-Manim. |
 | `influence_sensitivity_tradeoff/` | Influence-Sensitivity Tradeoff | Sensitivity and total influence on the Boolean cube, then a polynomial-graph DNF and two-gadget construction with Inf ≥ c·Q² and s ≤ Q³, giving the exponent 2/3 (vs. ≈ 0.6115, O'Donnell–Servedio 2007). Scene source supplied as is and rendered unchanged. |
+| `every_orbit_great_circle/` | Every Orbit Is a Great Circle | A planet's velocity runs on a circle (Hamilton, 1846); lifted onto a sphere, every orbit of one energy is a great circle with e = sin α, and changing the orbit's shape at fixed energy is a rotation of the sphere (Moser, 1970). A recreation of the Math-To-Manim showcase film from `examples/mythos/every_orbit_great_circle.py` in [HarleyCoops/Math-To-Manim](https://github.com/HarleyCoops/Math-To-Manim) (MIT; see `every_orbit_great_circle/LICENSE-Math-To-Manim`), rendered unchanged, with its prompt, stage artifacts, contact sheet and an ASD-STE100 recreation procedure. |
 
 Each folder holds the scene source, an MP4, a GIF and a description of the video.
 
+`guides/Math-To-Manim-Build-Procedure-ASD-STE100.pdf` is a step-by-step procedure, in ASD-STE100, for building a repository like Math-To-Manim.
+
 ## Render
 
-Only `influence_sensitivity_tradeoff.py` needs LaTeX (it uses `MathTex`); the others do not.
+`influence_sensitivity_tradeoff.py` and `every_orbit_great_circle.py` need LaTeX (they use `MathTex`; the second also needs `dvisvgm` and the Poppins and Lora fonts). The others do not.
 
 ```bash
 pip install manim
@@ -21,4 +24,5 @@ cd circle_area && manim -qh circle_area_unwrapped.py CircleAreaUnwrapped
 cd ../the_third_side && manim -qh the_third_side.py TheThirdSide
 cd ../holonomy && manim -qh --fps 60 holonomy.py Holonomy
 cd ../influence_sensitivity_tradeoff && manim -qh influence_sensitivity_tradeoff.py InfluenceSensitivityTradeoff
+cd ../every_orbit_great_circle && manim -qh every_orbit_great_circle.py HiddenSphereJourney
 ```
