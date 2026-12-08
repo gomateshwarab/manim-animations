@@ -2,7 +2,8 @@
 
 A three-minute 3D pilot explaining polarity, the cube's exact Mahler volume
 product, reciprocal deformation and the manuscript's analytic proof route.
-The original request is in [prompt.txt](prompt.txt). This is a recreation of the
+The original request is in [prompt.txt](prompt.txt). The pinned manuscript and
+source distinctions are in [source-context.md](source-context.md). This is a recreation of the
 showcase film from `papers/mahler/` in
 [HarleyCoops/Math-To-Manim](https://github.com/HarleyCoops/Math-To-Manim)
 (MIT; see [LICENSE-Math-To-Manim](LICENSE-Math-To-Manim)).
@@ -20,7 +21,9 @@ all regenerated from that source.
 [Preview GIF](the-shape-and-its-shadow.gif) ·
 [Inspect 23 rendered frames](the-shape-and-its-shadow-contact-sheet.png) ·
 [Manim source](the_shape_and_its_shadow.py) ·
-[Production request](prompt.txt)
+[Production request](prompt.txt) ·
+[Source context](source-context.md) ·
+[Curation record](curation.md)
 
 These pictures are frames extracted from the completed movie:
 
@@ -51,6 +54,8 @@ These pictures are frames extracted from the completed movie:
 | Stills | `frames/mahler-cube.png` (44.6 s), `mahler-lens.png` (95.0 s), `mahler-tetrahedron.png` (35.7 s) | Single frames from the movie |
 | Manim source | `the_shape_and_its_shadow.py` | One self-contained `ThreeDScene`, class `AstraFilm` |
 | Production request | `prompt.txt` | The original authoring brief |
+| Source context | [`source-context.md`](source-context.md) | The original request, the pinned manuscript (revision, PDF hash, pages) and what the film establishes versus what it attributes |
+| Curation record | [`curation.md`](curation.md) | The geometry and timing repairs made between the first and final cloud renders. Its `scene.py` is `the_shape_and_its_shadow.py` here. |
 | Astra artifact | `candidate.json`, `paper.json` | The renderable candidate and the paper record from Math-To-Manim |
 | Production record | `production/*.json` | Brief, mathematics, execution probes, source and render audits, render verification and the production summary from the original Math-To-Manim run |
 | Preview builder | `tools/build_previews.py` | Rebuilds the GIF, review frames and contact sheet from the MP4 |
@@ -94,6 +99,7 @@ The theorem and reported Lean formalization are attributed to the manuscript
 (OpenAI, *The symmetric Mahler conjecture and its equality cases*,
 September 22 2026, family 087). The film does not independently validate the
 all-dimensional proof, and stills and decoding checks do not certify every
-transition or reading hold. The Astra audits in [production/](production/)
-come from the original Math-To-Manim run and apply to this source unchanged. No
+transition or reading hold. The [curation record](curation.md) and the Astra
+audits in [production/](production/) come from the original Math-To-Manim run
+and apply to this source unchanged. No
 new model audit was run for this re-render, and no Jev approval is claimed.
