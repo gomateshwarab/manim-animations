@@ -2,7 +2,9 @@
 
 A three-minute 3D pilot explaining polarity, the cube's exact Mahler volume
 product, reciprocal deformation and the manuscript's analytic proof route.
-The original request is in [prompt.txt](prompt.txt). The pinned manuscript and
+The original request is in [prompt.txt](prompt.txt). The film explains the manuscript
+[*The symmetric Mahler conjecture and its equality cases*](paper/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026.pdf)
+(OpenAI, September 22 2026, family 087). The pinned manuscript and
 source distinctions are in [source-context.md](source-context.md). This is a recreation of the
 showcase film from `papers/mahler/` in
 [HarleyCoops/Math-To-Manim](https://github.com/HarleyCoops/Math-To-Manim)
@@ -17,6 +19,7 @@ all regenerated from that source.
 
 [![The octahedron splits into exact tetrahedra, revealing the volume calculation](the-shape-and-its-shadow.gif)](the-shape-and-its-shadow.mp4)
 
+[Read the original paper (PDF)](paper/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026.pdf) ·
 [Watch the complete movie](the-shape-and-its-shadow.mp4) ·
 [Preview GIF](the-shape-and-its-shadow.gif) ·
 [Inspect 23 rendered frames](the-shape-and-its-shadow-contact-sheet.png) ·
@@ -54,6 +57,7 @@ These pictures are frames extracted from the completed movie:
 | Stills | `frames/mahler-cube.png` (44.6 s), `mahler-lens.png` (95.0 s), `mahler-tetrahedron.png` (35.7 s) | Single frames from the movie |
 | Manim source | `the_shape_and_its_shadow.py` | One self-contained `ThreeDScene`, class `AstraFilm` |
 | Production request | `prompt.txt` | The original authoring brief |
+| Original paper | [`paper/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026.pdf`](paper/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026.pdf) | The 26-page manuscript, from [HarleyCoops/math](https://github.com/HarleyCoops/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026) at revision `adc7f124`. SHA-256 `0560a02b890de6637a1e007f2d438e8dec93575b4e12a66a6313511348ddd6a6`, the same hash pinned in `production/production.json`. Apache-2.0; see [`paper/LICENSE-HarleyCoops-math`](paper/LICENSE-HarleyCoops-math). |
 | Source context | [`source-context.md`](source-context.md) | The original request, the pinned manuscript (revision, PDF hash, pages) and what the film establishes versus what it attributes |
 | Curation record | [`curation.md`](curation.md) | The geometry and timing repairs made between the first and final cloud renders. Its `scene.py` is `the_shape_and_its_shadow.py` here. |
 | Astra artifact | `candidate.json`, `paper.json` | The renderable candidate and the paper record from Math-To-Manim |
@@ -96,7 +100,7 @@ In Math-To-Manim, the **Render a paper film** GitHub workflow does the same in t
 ## Attribution and limits
 
 The theorem and reported Lean formalization are attributed to the manuscript
-(OpenAI, *The symmetric Mahler conjecture and its equality cases*,
+(OpenAI, [*The symmetric Mahler conjecture and its equality cases*](paper/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026.pdf),
 September 22 2026, family 087). The film does not independently validate the
 all-dimensional proof, and stills and decoding checks do not certify every
 transition or reading hold. The [curation record](curation.md) and the Astra
