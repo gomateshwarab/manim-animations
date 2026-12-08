@@ -1,6 +1,6 @@
 # Manim animations
 
-Five math films made with [Manim Community Edition](https://www.manim.community/).
+Six math films made with [Manim Community Edition](https://www.manim.community/).
 
 | Folder | Film | What it shows |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Five math films made with [Manim Community Edition](https://www.manim.community/
 | `holonomy/` | Holonomy | An arrow carried around one octant of a sphere, never turned, comes home turned by 90° = ∬ K dA = π/2 (Gauss–Bonnet); on flat paper it comes home unchanged. Written from scratch in the style of The Third Side, after the Holonomy showcase in Math-To-Manim. |
 | `influence_sensitivity_tradeoff/` | Influence-Sensitivity Tradeoff | Sensitivity and total influence on the Boolean cube, then a polynomial-graph DNF and two-gadget construction with Inf ≥ c·Q² and s ≤ Q³, giving the exponent 2/3 (vs. ≈ 0.6115, O'Donnell–Servedio 2007). Scene source supplied as is and rendered unchanged. |
 | `every_orbit_great_circle/` | Every Orbit Is a Great Circle | A planet's velocity runs on a circle (Hamilton, 1846); lifted onto a sphere, every orbit of one energy is a great circle with e = sin α, and changing the orbit's shape at fixed energy is a rotation of the sphere (Moser, 1970). A recreation of the Math-To-Manim showcase film from `examples/mythos/every_orbit_great_circle.py` in [HarleyCoops/Math-To-Manim](https://github.com/HarleyCoops/Math-To-Manim) (MIT; see `every_orbit_great_circle/LICENSE-Math-To-Manim`), rendered unchanged, with its prompt, stage artifacts, contact sheet and an ASD-STE100 recreation procedure. |
+| `the_shape_and_its_shadow/` | The Shape and Its Shadow | A cube [-1,1]³ and its polar octahedron: eight tetrahedra of volume 1/6 give the volume product 32/3 = 4³/3!, which a stretch and its inverse transpose leave unchanged; the unit ball gives 16π²/9; then the manuscript's analytic-lens route to 1 ≤ S ≤ n!/4ⁿ·\|A\|\|A°\| and Hanner bodies. A recreation of the Math-To-Manim showcase film from `papers/mahler/scene.py` in [HarleyCoops/Math-To-Manim](https://github.com/HarleyCoops/Math-To-Manim) (MIT; see `the_shape_and_its_shadow/LICENSE-Math-To-Manim`), rendered unchanged at 720p/30, with its prompt, Astra candidate and production JSON, contact sheet and 23 review frames. |
 
 Each folder holds the scene source, an MP4, a GIF and a description of the video.
 
@@ -16,7 +17,7 @@ Each folder holds the scene source, an MP4, a GIF and a description of the video
 
 ## Render
 
-`influence_sensitivity_tradeoff.py` and `every_orbit_great_circle.py` need LaTeX (they use `MathTex`; the second also needs `dvisvgm` and the Poppins and Lora fonts). The others do not.
+`influence_sensitivity_tradeoff.py`, `every_orbit_great_circle.py` and `the_shape_and_its_shadow.py` need LaTeX (they use `MathTex`; the last two also need `dvisvgm`, the second needs the Poppins and Lora fonts, and the third renders its captions in Noto Serif through `render-fonts.conf`). The others do not.
 
 ```bash
 pip install manim
@@ -25,4 +26,5 @@ cd ../the_third_side && manim -qh the_third_side.py TheThirdSide
 cd ../holonomy && manim -qh --fps 60 holonomy.py Holonomy
 cd ../influence_sensitivity_tradeoff && manim -qh influence_sensitivity_tradeoff.py InfluenceSensitivityTradeoff
 cd ../every_orbit_great_circle && manim -qh every_orbit_great_circle.py HiddenSphereJourney
+cd ../the_shape_and_its_shadow && FONTCONFIG_FILE=$PWD/render-fonts.conf manim -qm the_shape_and_its_shadow.py AstraFilm
 ```
