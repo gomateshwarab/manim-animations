@@ -1,0 +1,14 @@
+{
+ "description": "Fit of the rebuilt doubly periodic picture to the Leiden P4 image (900x900). P4 periods measured by autocorrelation: 547.3 px horizontally (log 256) and 619.5 px vertically (2 pi). Orientation: u = log|z| to the right, arg z upward (no flip, chosen over the 3 flipped variants). u0, v0 are TILE_U0, TILE_V0 in print_gallery.py.",
+ "p4_period_px": {
+  "log256": 547.3,
+  "two_pi": 619.5
+ },
+ "px_per_unit": 98.64743086512269,
+ "u0": 3.8501715897967497,
+ "v0": 5.615415566804274,
+ "flip_u": 1,
+ "flip_v": 1,
+ "edge_correlation": 0.45,
+ "note": "pencil studies vs hand-shaded P4, so correlation is on blurred edge maps"
+}

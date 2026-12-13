@@ -1,0 +1,14 @@
+{
+ "description": "Rejected first attempt at the Print Gallery framing: automatic edge-correlation fit against P5. Escher's shaded lithograph and the pencil studies did not match this way (wrong framing), so the landmark fit replaced it. Kept for the record; not used.",
+ "params": {
+  "log_kappa": [
+   3.922565911244235e-05,
+   1.5648053348938586
+  ],
+  "centre_p5_px": [
+   381.1443903864515,
+   369.8490545726452
+  ],
+  "log_scale": 3.906679006058089e-05
+ }
+}

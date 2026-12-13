@@ -1,0 +1,19 @@
+{
+ "description": "The periodic tile print_gallery_assets/print_gallery_tile.png: one period cell of F(zeta) = f(e^zeta), rebuilt from the four studies by build_tile() in print_gallery.py.",
+ "density_px_per_unit": 600.0,
+ "width_px": 3327,
+ "height_px": 3770,
+ "period_u": 5.545177444479562,
+ "period_v": 6.283185307179586,
+ "u0": 3.8501715897967497,
+ "v0": 5.615415566804274,
+ "droste_factor": 256,
+ "alpha": [
+  1.0,
+  -0.8825424006106064
+ ],
+ "gamma": {
+  "abs": 22.583684528618495,
+  "arg_deg": 157.6255960832303
+ }
+}

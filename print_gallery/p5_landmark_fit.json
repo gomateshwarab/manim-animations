@@ -1,0 +1,78 @@
+{
+ "description": "Print Gallery framing solved from 5 landmarks matched between Escher's lithograph (P5 pixels) and the studies. Model: log z = Lambda + alpha log w (mod log 256 and 2 pi i), w = P5 pixel relative to the centre (cx, cy), y up. Lambda is LAMBDA in print_gallery.py.",
+ "alpha": [
+  1.0,
+  -0.8825424006106064
+ ],
+ "centre_p5_px": [
+  381.958082552991,
+  376.3857077930074
+ ],
+ "Lambda": [
+  2.305038482720781,
+  -0.5884249509676531
+ ],
+ "landmarks": [
+  {
+   "name": "young man, nose tip",
+   "p5_px": [
+    118,
+    436
+   ],
+   "study": "p2-1",
+   "study_px": [
+    322,
+    610
+   ]
+  },
+  {
+   "name": "young man, top of head",
+   "p5_px": [
+    78,
+    378
+   ],
+   "study": "p2-1",
+   "study_px": [
+    275,
+    560
+   ]
+  },
+  {
+   "name": "woman at the window",
+   "p5_px": [
+    645,
+    436
+   ],
+   "study": "p2-3",
+   "study_px": [
+    585,
+    372
+   ]
+  },
+  {
+   "name": "figure on the roof",
+   "p5_px": [
+    660,
+    262
+   ],
+   "study": "p2-3",
+   "study_px": [
+    607,
+    190
+   ]
+  },
+  {
+   "name": "boatman",
+   "p5_px": [
+    332,
+    301
+   ],
+   "study": "p2-3",
+   "study_px": [
+    238,
+    700
+   ]
+  }
+ ],
+ "residual_log_units": "about 0.1 (about 10% in scale, 6 degrees in angle)"
+}

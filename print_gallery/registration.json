@@ -1,0 +1,91 @@
+{
+ "description": "Registration of each Leiden study to the next: pixel q of study j+1 maps to pixel A q + t of study j (scale fixed at 1/4, translation refined by blurred-line correlation). Used as STUDY_SHIFT in print_gallery.py.",
+ "pairs": [
+  {
+   "pair": "p2-1 -> p2-2",
+   "matrix": [
+    [
+     0.25,
+     0.0,
+     328.9375
+    ],
+    [
+     0.0,
+     0.25,
+     342.75
+    ]
+   ],
+   "scale": 0.25,
+   "shift_px": [
+    328.9375,
+    342.75
+   ]
+  },
+  {
+   "pair": "p2-2 -> p2-3",
+   "matrix": [
+    [
+     0.25,
+     0.0,
+     364.25
+    ],
+    [
+     0.0,
+     0.25,
+     343.75
+    ]
+   ],
+   "scale": 0.25,
+   "shift_px": [
+    364.25,
+    343.75
+   ]
+  },
+  {
+   "pair": "p2-3 -> p2-4",
+   "matrix": [
+    [
+     0.25,
+     0.0,
+     363.75
+    ],
+    [
+     0.0,
+     0.25,
+     338.625
+    ]
+   ],
+   "scale": 0.25,
+   "shift_px": [
+    363.75,
+    338.625
+   ]
+  },
+  {
+   "pair": "p2-4 -> p2-1",
+   "matrix": [
+    [
+     0.25,
+     0.0,
+     330.375
+    ],
+    [
+     0.0,
+     0.25,
+     336.75
+    ]
+   ],
+   "scale": 0.25,
+   "shift_px": [
+    330.375,
+    336.75
+   ]
+  }
+ ],
+ "correlation": {
+  "p2-1 -> p2-2": 0.85,
+  "p2-2 -> p2-3": 0.73,
+  "p2-3 -> p2-4": 0.81,
+  "p2-4 -> p2-1": 0.8
+ }
+}
