@@ -1,0 +1,78 @@
+{
+  "film": "Beyond the Descartes Circle Theorem",
+  "workflow": "manim-film-skill (five gates: environment, source images, maths verification, stills before film, opened sources only)",
+  "toolchain": {
+    "manim": "0.22.1 (Community, cairo)",
+    "latex": "TeX Live 2023",
+    "dvisvgm": "installed via apt",
+    "ffmpeg": "6.1.1",
+    "font": "Fira Sans",
+    "sympy": "used by production/verify.py"
+  },
+  "gates": {
+    "environment": "pass: MathTex, matrix and Fira Sans smoke test rendered",
+    "source_images": "no answer from requester; assumed the paper's six figures are the complete set and redrew them from the mathematics",
+    "maths": "27/27 checks pass (production/verification.md)",
+    "stills": "20 key frames at 1080p, three rounds of fixes, approved by the requester before the full render",
+    "sources": "only the paper and the Math-To-Manim repository were opened and cited (production/sources.md)"
+  },
+  "render": {
+    "scenes": {
+      "Act1Kissing": [
+        0,
+        20
+      ],
+      "Act2Descartes": [
+        20,
+        45
+      ],
+      "Act3Packing": [
+        45,
+        75
+      ],
+      "Act4Complex": [
+        75,
+        105
+      ],
+      "Act5Matrix": [
+        105,
+        130
+      ],
+      "Act6Geometries": [
+        130,
+        165
+      ],
+      "Act7Sequences": [
+        165,
+        190
+      ]
+    },
+    "per_scene_quality": "-qh (1920x1080, 60 fps)",
+    "delivery": "concatenated with ffmpeg, -vf fps=30, libx264 crf 18, yuv420p, faststart",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "frames": 5698,
+    "duration_s": 189.933,
+    "full_decode": "no errors"
+  },
+  "final_frame_checks": [
+    "0:08",
+    "0:40",
+    "1:12",
+    "1:40",
+    "2:30",
+    "3:06"
+  ],
+  "known_issues": [
+    "about 2:26: during the camera move onto the hyperboloid a horocycle briefly crosses the act heading (under 1 s); nonblocking"
+  ],
+  "hashes_sha256": {
+    "beyond_the_descartes_circle_theorem.py": "4f52392e01bd214db08bb5d420feff6c15b1d98d7d51e7c6fc57832c5a447841",
+    "beyond-the-descartes-circle-theorem.mp4": "e8b473e4e33483057c264c8a5e83d746fd3249fc18d8170df3d03a3789b52ebc",
+    "production/verify.py": "eb27aa5fe1beec8a3791e8a1360a95955e2e57a52c041c9a8c5e18aea83f3a8d",
+    "paper/Lagarias-Mallows-Wilks-2001-Beyond-the-Descartes-Circle-Theorem.pdf": "b5a2da8a0c2aa594084afd2180ac427be3ea9dc862ac922c7ae43f9774372858"
+  },
+  "math_to_manim_revision": "45fedd8542cac21e04b5f17d3e7b4ea885432737",
+  "astra": "not used"
+}

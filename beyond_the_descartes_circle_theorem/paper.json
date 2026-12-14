@@ -1,0 +1,21 @@
+{
+  "title": "Beyond the Descartes Circle Theorem",
+  "authors": [
+    "Jeffrey C. Lagarias",
+    "Colin L. Mallows",
+    "Allan R. Wilks"
+  ],
+  "date": "2001-01-08",
+  "arxiv": "math/0101066v1",
+  "msc": "52C26 (Primary) 11H55, 51M10, 53A35 (Secondary)",
+  "pdf_file": "paper/Lagarias-Mallows-Wilks-2001-Beyond-the-Descartes-Circle-Theorem.pdf",
+  "pdf_sha256": "b5a2da8a0c2aa594084afd2180ac427be3ea9dc862ac922c7ae43f9774372858",
+  "pages": 25,
+  "verification": "27 on-screen equations checked against the paper with exact sympy arithmetic (production/verify.py); the paper's proofs themselves are attributed, not re-proved",
+  "production_engine": "manual scene authoring with the manim-film-skill workflow; Astra/Codex pipeline not used",
+  "renderer": "Manim Community 0.22.1, cairo, FFmpeg 6.1.1",
+  "delivery": "1920x1080, 30 fps, 190 s, captions only, no audio",
+  "status": "rendered",
+  "math_to_manim_revision": "45fedd8542cac21e04b5f17d3e7b4ea885432737",
+  "scene_file": "beyond_the_descartes_circle_theorem.py"
+}
