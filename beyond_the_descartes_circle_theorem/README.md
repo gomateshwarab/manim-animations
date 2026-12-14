@@ -77,6 +77,22 @@ manim -qh beyond_the_descartes_circle_theorem.py Act1Kissing Act2Descartes Act3P
 `-qh` renders at 60 fps; the delivered film is re-timed to 30 fps during
 concatenation.
 
+## Lean 4 companion
+
+[`beyond_the_descartes_circle_theorem.lean`](beyond_the_descartes_circle_theorem.lean)
+restates the film's mathematics in core Lean 4, with no Mathlib needed. For the
+running example (−1, 2, 2, 3) it covers the Descartes relation, the complex
+version and the new centre 4i/15, exact tangency, both matrix identities, the
+spherical and hyperbolic values, and the sequences E, S and H, using `decide`.
+It also proves one general fact with `grind`: the swap
+b ↦ 2(b₁+b₂+b₃) − b keeps the Descartes relation. The paper's general theorems
+are attributed in comments, not proved.
+
+The file has **not yet been compiled**: Lean was not installed in the session
+that wrote it. Its values were cross-checked in Python. To check it, run
+`lean beyond_the_descartes_circle_theorem.lean` with Lean 4.22 or newer
+(`grind` needs it).
+
 ## Scope and known limitations
 
 - The theorems are attributed to the paper. The film checks every on-screen
@@ -108,5 +124,6 @@ concatenation.
 | `production/production.json` | gate results, render settings, frame count, file hashes |
 | `production/sources.md` | sources opened during production |
 | `production/render_all.sh` | renders the seven scenes, two at a time |
+| `beyond_the_descartes_circle_theorem.lean` | Lean 4 companion (core Lean, no Mathlib): the film's on-screen numbers and the swap identity |
 
 After the render, the scene file changed in one way: it creates the `stills/` folder only when `STILLS=1` is set. The rendered output is unchanged.
