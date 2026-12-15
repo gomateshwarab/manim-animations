@@ -1,0 +1,25 @@
+{
+  "title": "How does the set of all real numbers have the same cardinality as the set of all real numbers between 0 and 1?",
+  "kind": "Quora answer",
+  "author": "Alon Amit",
+  "author_credentials_as_shown": "PhD in Mathematics; Mathcircler",
+  "upvotes_as_shown": 698,
+  "seen_on_page": "quora.com/How-do-you-prove-that-between-any-two-distinct-real-numbers-there-exists-another-real-number (shown as a Related answer)",
+  "opened_in_session": false,
+  "provenance": "Three screenshots supplied by the requester (Screenshot_269.png, Screenshot_270.png, Screenshot_271.png), captured 15 Dec 2026. The Quora page itself was not opened.",
+  "coverage": "Partial: text is missing between screenshots 1 and 2, and the answer may continue past screenshot 3.",
+  "figures": [
+    {
+      "id": 1,
+      "shows": "Hand-drawn number line: blue band (0,1), orange band greater than 1",
+      "use": "redrawn as vectors in S2_BlueOrange"
+    },
+    {
+      "id": 2,
+      "shows": "The same line with pink arcs pairing x with 1/x",
+      "use": "redrawn as vectors in S3_Matching and S4_FlippedNaturals"
+    }
+  ],
+  "not_included_in_repo": "The transcription PDF (Alon_Amit_Cardinality_Answer.pdf) and the cropped figures reproduce the full copyrighted answer, so they are kept out of this public repository.",
+  "verification": "18 on-screen steps checked against the transcribed answer or the requester's instructions; all pass (production/verification.md, production/verify.py)."
+}

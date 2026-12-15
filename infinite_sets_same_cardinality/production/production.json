@@ -1,0 +1,83 @@
+{
+  "film": "Infinite Sets Can Have the Same Cardinality",
+  "workflow": "manim-film-skill (five gates: environment, source images, maths verification, stills before film, opened sources only)",
+  "toolchain": {
+    "manim": "0.22.1 (Community, cairo)",
+    "latex": "TeX Live 2023",
+    "dvisvgm": "3.2.1 (installed via apt)",
+    "ffmpeg": "6.1.1",
+    "font": "Inter",
+    "sympy": "used by production/verify.py"
+  },
+  "gates": {
+    "environment": "pass after installing manim and dvisvgm; MathTex + Inter smoke test rendered and inspected",
+    "source_images": "requester confirmed the two figures and three screenshots are the complete set; figures redrawn as vectors",
+    "maths": "18/18 steps pass (production/verification.md)",
+    "stills": "two rounds of stills with layout fixes; six frames checked from the final film",
+    "sources": "only the requester's screenshots and instructions are cited (production/sources.md)"
+  },
+  "decisions": {
+    "title": "'Infinite Sets Can Have the Same Cardinality' (the proposed 'Countable Infinite sets have same cardinalities' would misdescribe the uncountable (0,1)/(1,inf) argument)",
+    "scope": "stick to the answer: full proof with 1/x, arctan only named",
+    "Y": "Y = {1, 1/2, 1/3, ...} with a note that 0.3 and 1/sqrt(2) are not in Y",
+    "naturals": "N = {1, 2, 3, ...}; 1 -> 1 shown on the boundary",
+    "a_less_than_b": "shown as 0 < a < b (the answer writes a < b; same claim for blue numbers)",
+    "pacing": "KEY_HOLD = 2 s after each key equation (26 holds, +52 s)",
+    "credit": "end card: Based on an answer by Alon Amit on Quora"
+  },
+  "render": {
+    "scenes": {
+      "S1_Question": [
+        0.0,
+        8.8
+      ],
+      "S2_BlueOrange": [
+        8.8,
+        25.5
+      ],
+      "S3_Matching": [
+        25.5,
+        48.0
+      ],
+      "S4_FlippedNaturals": [
+        48.0,
+        72.0
+      ],
+      "S5_SetBijection": [
+        72.0,
+        103.9
+      ],
+      "S6_Checks": [
+        103.9,
+        127.9
+      ],
+      "S7_DenseSparse": [
+        127.9,
+        154.4
+      ],
+      "S8_Conclusion": [
+        154.4,
+        172.7
+      ],
+      "S9_Credits": [
+        172.7,
+        177.7
+      ]
+    },
+    "per_scene_quality": "-qh (1920x1080, 60 fps)",
+    "delivery": "scenes concatenated with ffmpeg -c copy; H.264, no audio",
+    "duration_s": 177.7,
+    "gif": "14 s of highlights at 2x speed, 640x360, 12 fps"
+  },
+  "palette": {
+    "background": "#000000",
+    "blue_numbers": "#6FA8DC",
+    "orange_numbers": "#F6B26B",
+    "arcs": "#E88A8A",
+    "secondary_text": "#9AA0A6"
+  },
+  "files": {
+    "infinite_sets_same_cardinality.py": "be85bfa90b5997d067df634bfc99cff9ddcf102bf22135a08a3de673b64a6630",
+    "infinite-sets-same-cardinality.mp4": "916a7b61d952cac806c9dea1db99a56f8b6e78ce9e6129c87b1898efc1a50072"
+  }
+}
