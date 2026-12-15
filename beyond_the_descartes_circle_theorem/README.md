@@ -88,8 +88,9 @@ It also proves one general fact with `grind`: the swap
 b ↦ 2(b₁+b₂+b₃) − b keeps the Descartes relation. The paper's general theorems
 are attributed in comments, not proved.
 
-The file has **not yet been compiled**: Lean was not installed in the session
-that wrote it. Its values were cross-checked in Python. To check it, run
+The file **compiles with Lean 4.22.0** (the version pinned in the root
+`lean-toolchain`) with no errors and no `sorry`. The repository's `verify`
+workflow recompiles it on every change. To check it locally, run
 `lean beyond_the_descartes_circle_theorem.lean` with Lean 4.22 or newer
 (`grind` needs it).
 

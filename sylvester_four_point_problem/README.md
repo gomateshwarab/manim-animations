@@ -78,7 +78,7 @@ restates the film's mathematics in core Lean 4, with no Mathlib needed.
 
 Core Lean has no real integrals. So five integrals (∫sin θ, ∫θ sin θ, ∫sin²θ, Elkies's double integral and ∫(1−h²)^{3/2}) are taken as named inputs and checked with SymPy in `production/verify.py`. The probability model is described in comments, not formalised.
 
-The file has **not yet been compiled**. Lean could not be installed in the production session because the toolchain host was blocked. Check it with `lean sylvester_four_point_problem.lean` using Lean 4.22 or newer, which `grind` needs. An independent Python check of the same fractions with `fractions.Fraction` agrees with every theorem.
+The file **compiles with Lean 4.22.0** (the version pinned in the root `lean-toolchain`) with no errors and no `sorry`; its `#eval` lines print 0.704480, 0.232101, 0.905415 and 0.548034. The repository's `verify` workflow recompiles it on every change. To check it locally, run `lean sylvester_four_point_problem.lean` with Lean 4.22 or newer (`grind` needs it).
 
 ## Files
 
@@ -89,7 +89,7 @@ The file has **not yet been compiled**. Lean could not be installed in the produ
 | `sylvester-four-point-problem-contact-sheet.png` | The last frame of each scene, taken from the 1080p renders |
 | `sylvester-four-point-problem-approved-stills.png` | The stills approved before the full render (three per scene) |
 | `sylvester_four_point_problem.py` | Manim source (12 scenes) |
-| `sylvester_four_point_problem.lean` | Lean 4 companion (core Lean, no Mathlib): on-screen numbers, area identities, Savitt's solve, the 1992 count |
+| `sylvester_four_point_problem.lean` | Lean 4 companion (core Lean, no Mathlib; compiles with Lean 4.22.0): on-screen numbers, area identities, Savitt's solve, the 1992 count |
 | `prompt.txt` | The brief that reproduces this film |
 | `paper.json` | The reference solution set, the solutions used, the 1992 link, errata found in the source, and the companion paper |
 | `paper/Sylvesters-Four-Point-Problem.pdf` | Companion paper in ASD-STE100: 2006 A6 with Kane's and Savitt's solutions stepwise, and 1992 A6 with its statement and solution |

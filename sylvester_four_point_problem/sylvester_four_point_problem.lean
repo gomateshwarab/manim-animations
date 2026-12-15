@@ -37,8 +37,8 @@
   modelling (the uniform densities and the independence of the variables)
   is stated in comments, not formalised.
 
-  Status: not yet compiled. Lean could not be installed in the production
-  session. Check with `lean sylvester_four_point_problem.lean`.
+  Status: compiles with Lean 4.22.0 (root `lean-toolchain`), no errors and
+  no `sorry`; rechecked by the repository's `verify` workflow on every change.
 -/
 
 namespace Sylvester
