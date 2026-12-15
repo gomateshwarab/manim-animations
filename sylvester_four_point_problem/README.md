@@ -61,6 +61,25 @@ Or render a single scene: `manim -qh sylvester_four_point_problem.py S9_Savitt`.
 
 Companion paper: `cd paper && pdflatex sylvester.tex && pdflatex sylvester.tex`.
 
+## Lean 4 companion
+
+[`sylvester_four_point_problem.lean`](sylvester_four_point_problem.lean)
+restates the film's mathematics in core Lean 4, with no Mathlib needed.
+
+- **Exact numbers.** Every rational number on screen is checked with `decide`, using a small exact-fraction type. A value such as 35/(48π) is stored as its coefficient 35/48 of 1/π. This covers 4/(9π), 4/(3π), 1/(8π), 29/(36π), 3/4, 35/(48π) and 35/(12π²).
+- **Polynomial integrals.** Values such as ∫₀¹ 2r² dr = 2/3 and ∫₀¹ 6c⁷ dc = 3/4 come from a function, not typed in by hand.
+- **General identities** over integer coordinates, closed by `grind`:
+  - swapping two vertices flips the signed area (wrong turn 4);
+  - Kane's split [PQR] = [OPQ] + [OQR] + [ORP] about any point O;
+  - the centroid fact behind the ⅔ in Kane's correction.
+- **Savitt's linear steps.** C = A, then A = 35/(48π) with no π term left.
+- **Putnam 1992 A6 by counting.** Of the 2² ends, 1 is good, giving 1/4. Of the 2³ ends, 1 is good, giving 1/8.
+- **Floating-point evaluations** of 0.7045, 0.2321, 0.9054 and 0.548.
+
+Core Lean has no real integrals. So five integrals (∫sin θ, ∫θ sin θ, ∫sin²θ, Elkies's double integral and ∫(1−h²)^{3/2}) are taken as named inputs and checked with SymPy in `production/verify.py`. The probability model is described in comments, not formalised.
+
+The file has **not yet been compiled**. Lean could not be installed in the production session because the toolchain host was blocked. Check it with `lean sylvester_four_point_problem.lean` using Lean 4.22 or newer, which `grind` needs. An independent Python check of the same fractions with `fractions.Fraction` agrees with every theorem.
+
 ## Files
 
 | File | Purpose |
@@ -70,6 +89,7 @@ Companion paper: `cd paper && pdflatex sylvester.tex && pdflatex sylvester.tex`.
 | `sylvester-four-point-problem-contact-sheet.png` | The last frame of each scene, taken from the 1080p renders |
 | `sylvester-four-point-problem-approved-stills.png` | The stills approved before the full render (three per scene) |
 | `sylvester_four_point_problem.py` | Manim source (12 scenes) |
+| `sylvester_four_point_problem.lean` | Lean 4 companion (core Lean, no Mathlib): on-screen numbers, area identities, Savitt's solve, the 1992 count |
 | `prompt.txt` | The brief that reproduces this film |
 | `paper.json` | The reference solution set, the solutions used, the 1992 link, errata found in the source, and the companion paper |
 | `paper/Sylvesters-Four-Point-Problem.pdf` | Companion paper in ASD-STE100: 2006 A6 with Kane's and Savitt's solutions stepwise, and 1992 A6 with its statement and solution |
