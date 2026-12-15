@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{calc,intersections}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{B5651D}
+\definecolor{soft}{HTML}{EEF3F8}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+
+\newtcolorbox{statement}[1]{colback=soft,colframe=ink,fonttitle=\bfseries,title=#1,arc=2pt,boxrule=0.6pt}
+\newtcolorbox{link}{colback=accent!8,colframe=accent,fonttitle=\bfseries,title={Connection to Putnam 1992 A6},arc=2pt,boxrule=0.6pt}
+\newtcolorbox{answerbox}{colback=white,colframe=accent,arc=2pt,boxrule=0.8pt,halign=center}
+
+\newlist{steps}{enumerate}{2}
+\setlist[steps,1]{label=\textbf{Step \arabic*.},ref=\arabic*,leftmargin=*,itemsep=4pt}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ep}{\mathbb{E}'}
+\newcommand{\ar}[1]{[#1]}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries\color{ink} Sylvester's Four-Point Problem}\\[6pt]
+{\large Putnam 2006 Problem A6, its two solutions, and Putnam 1992 Problem A6}\\[4pt]
+{\normalsize Written in ASD-STE100 Simplified Technical English}
+\end{center}
+\vspace{4pt}
+
+\section*{About this document}
+This document gives the Putnam 2006 Problem A6 and its two solutions.
+The source is the solution set by Kiran Kedlaya and Lenny Ng (2006).
+Solution 1 uses a result from the Putnam 1992 Problem A6.
+Thus, this document also gives the 1992 problem and its solution.
+
+The text obeys the ASD-STE100 rules:
+\begin{itemize}[itemsep=1pt]
+\item A procedure step has one instruction and a maximum of 20 words.
+\item A descriptive sentence has a maximum of 25 words.
+\item The text uses the active voice and the simple present tense.
+\item Mathematical names (for example, \emph{probability}, \emph{expected value}, \emph{semicircle}) are technical names.
+\end{itemize}
+
+\section{The problem (Putnam 2006 A6)}
+\begin{statement}{Problem}
+Four points are random points in the interior of a circle.
+Each point has a uniform distribution, and the four points are independent.
+Find the probability that the four points are the vertices of a convex quadrilateral.
+\end{statement}
+
+\begin{answerbox}
+\[ P(\text{convex}) \;=\; 1-\frac{35}{12\pi^{2}} \;\approx\; 0.7045 \]
+\end{answerbox}
+
+\subsection*{Symbols}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$P,Q,R,S$ & The four random points\\
+$O$ & The center of the circle. The radius of the circle is 1, so the area is $\pi$.\\
+$\ar{XYZ}$ & The area of the triangle $XYZ$\\
+$\E(X)$ & The expected value of the random variable $X$\\
+$P',Q',R'$ & The points where the rays $OP$, $OQ$, $OR$ touch the circle\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The reduction (both solutions use it)}
+\begin{steps}
+\item Ignore the case where three points are on one line. The probability of this case is zero.
+\item Examine when the quadrilateral is not convex. This occurs only when one point is inside the triangle of the other three points.
+\item Count the cases. There are four cases, one for each point inside. The four cases do not overlap.
+\item Write the probability:
+\[ P(\text{convex}) = 1-4\,P\bigl(S \text{ is inside } \triangle PQR\bigr). \]
+\item Use the uniform distribution of $S$. The probability that $S$ is in a region is the area of the region divided by $\pi$:
+\[ P\bigl(S \text{ is inside } \triangle PQR\bigr)=\frac{\E(\ar{PQR})}{\pi}. \]
+\item Combine the two equations:
+\[ \boxed{\,P(\text{convex}) = 1-\frac{4}{\pi}\,\E(\ar{PQR})\,} \]
+\end{steps}
+The two solutions calculate $\E(\ar{PQR})$. Both solutions get $\E(\ar{PQR}) = \dfrac{35}{48\pi}$.
+
+\section{Solution 1 (by Daniel Kane)}
+
+\subsection{Divide the triangle at the center}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.8]
+  \draw[thick,gray] (0,0) circle (1);
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (20:0.62); \coordinate (Q) at (140:0.6); \coordinate (R) at (255:0.75);
+  \fill[blue!20] (O)--(P)--(Q)--cycle; \fill[teal!20] (O)--(Q)--(R)--cycle; \fill[green!20] (O)--(R)--(P)--cycle;
+  \draw[thick] (P)--(Q)--(R)--cycle;
+  \foreach \a/\n in {20/P,140/Q,255/R}{\draw[dashed,gray] (O)--(\a:1); \fill (\a:1) circle (0.025); \node at (\a:1.16) {$\n'$};}
+  \fill (O) circle (0.025) node[below left=-1pt] {$O$};
+  \foreach \p/\n/\d in {P/P/right,Q/Q/above,R/R/right}{\fill (\p) circle (0.03) node[\d] {$\n$};}
+  \node at (0,-1.42) {\small Case 1: $P',Q',R'$ are not on one semicircle};
+\end{tikzpicture}\hspace{1.2cm}
+\begin{tikzpicture}[scale=1.8]
+  \draw[thick,gray] (0,0) circle (1);
+  \draw[very thick,accent] (10:1) arc (10:190:1);
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (10:0.9); \coordinate (Q) at (65:0.3); \coordinate (R) at (120:0.9);
+  \fill[green!20] (O)--(P)--(R)--cycle;
+  \draw[thick] (P)--(Q)--(R)--cycle;
+  \foreach \a/\n in {10/P,65/Q,120/R}{\draw[dashed,gray] (O)--(\a:1); \fill (\a:1) circle (0.025); \node at (\a:1.16) {$\n'$};}
+  \fill (O) circle (0.025) node[below] {$O$};
+  \foreach \p/\n/\d in {P/P/below,Q/Q/left,R/R/left}{\fill (\p) circle (0.03) node[\d] {$\n$};}
+  \node at (0,-1.42) {\small Case 2: on a semicircle, $Q$ inside $\triangle OPR$};
+\end{tikzpicture}
+\caption{The two types of case in Solution 1.}
+\end{figure}
+
+\begin{steps}
+\item Write the area of $\triangle PQR$ with the three triangles at $O$:
+\[ \ar{PQR} = \pm\ar{OPQ} \pm \ar{OQR} \pm \ar{ORP}. \]
+\item Find the signs with these three rules:
+\begin{itemize}[itemsep=1pt]
+\item If $P',Q',R'$ are not on one semicircle, all signs are $+$.
+\item If $P',Q',R'$ are on a semicircle in that sequence, and $Q$ is inside $\triangle OPR$, then the sign of $\ar{OPR}$ is $+$. The other signs are $-$.
+\item If $P',Q',R'$ are on a semicircle in that sequence, and $Q$ is outside $\triangle OPR$, then the sign of $\ar{OPR}$ is $-$. The other signs are $+$.
+\end{itemize}
+\end{steps}
+
+\subsection{Calculate the expected value with all signs positive}
+\begin{steps}[resume]
+\item Write $r_1=OP$, $r_2=OQ$ and $\theta=\angle POQ$. Then
+\[ \ar{OPQ}=\tfrac12\, r_1 r_2 \sin\theta . \]
+\item Use the distribution of each radius. It is $2r$ on $[0,1]$. The cause is the change to polar coordinates.
+\item Use the distribution of $\theta$. It is uniform on $[0,\pi]$. The three variables are independent.
+\item Calculate the expected value:
+\[ \E(\ar{OPQ}) = \frac12\left(\int_0^1 2r^2\,dr\right)^{2}\cdot\frac1\pi\int_0^\pi \sin\theta\,d\theta = \frac12\cdot\frac49\cdot\frac2\pi=\frac{4}{9\pi}. \]
+\item Multiply by 3, because the three triangles have the same distribution:
+\[ \E\bigl(\ar{OPQ}+\ar{OQR}+\ar{ORP}\bigr) = \frac{4}{3\pi}. \]
+\end{steps}
+
+\subsection{Calculate the correction for the semicircle case}
+In this part, $P',Q',R'$ are on a semicircle in the sequence $P',Q',R'$.
+The symbol $\Ep$ is the expected value in this part only.
+The symbol $\chi$ is 1 if $Q$ is inside $\triangle OPR$. Otherwise, $\chi$ is 0.
+
+\begin{steps}[resume]
+\item Write $\theta_1=\angle POQ$ and $\theta_2=\angle QOR$. The pair $(\theta_1,\theta_2)$ is uniform on the region $\theta_1\ge 0$, $\theta_2\ge0$, $\theta_1+\theta_2\le\pi$.
+\item Write $\theta=\theta_1+\theta_2$. The distribution of $\theta$ is $2\theta/\pi^2$ on $[0,\pi]$.
+\item Calculate:
+\[ \Ep(\ar{OPR}) = \frac12\left(\int_0^1 2r^2\,dr\right)^{2}\int_0^\pi \frac{2\theta}{\pi^2}\sin\theta\,d\theta=\frac{4}{9\pi}. \]
+\item Calculate. If $Q$ has the direction $\theta_1$, the probability that $Q$ is inside $\triangle OPR$ is $\ar{OPR}$ divided by $\theta/2$:
+\[ \Ep(\chi\ar{OPR}) = \Ep\!\left(\frac{2\ar{OPR}^2}{\theta}\right) = \frac12\left(\int_0^1 2r^3\,dr\right)^{2}\int_0^\pi \frac{2\theta}{\pi^2}\,\theta^{-1}\sin^2\theta\,d\theta = \frac{1}{8\pi}. \]
+\item\label{st:centroid} Use this fact. If $T$ is a uniform random point in a triangle $XYZ$, then $\E(\ar{TXY}) = \tfrac13\ar{XYZ}$. The centroid gives this value.
+\item Write the two sub-cases with one formula:
+\[ \Ep\bigl(\Sigma-\ar{PQR}\bigr) = 2\Ep\bigl(\chi(\ar{OPQ}+\ar{OQR})\bigr) + 2\Ep\bigl((1-\chi)\ar{OPR}\bigr). \]
+Here $\Sigma=\ar{OPQ}+\ar{OQR}+\ar{ORP}$.
+\item Use the fact from Step~\ref{st:centroid} in the first term. Then simplify:
+\[ \Ep\bigl(\Sigma-\ar{PQR}\bigr) = 2\Ep(\ar{OPR}) - \tfrac23\,\Ep(\chi\ar{OPR}) = \frac{8}{9\pi}-\frac{1}{12\pi}=\frac{29}{36\pi}. \]
+\end{steps}
+
+\subsection{Find the probability of the semicircle case}
+\begin{steps}[resume]
+\item Examine the case where $Q'$ and $R'$ are on the semicircle that goes clockwise from $P'$. Each point is on this semicircle with probability $\tfrac12$. Thus, the probability is $\tfrac14$.
+\item Examine the two other cases. They start from $Q'$ and from $R'$. Each case also has probability $\tfrac14$.
+\item\label{st:semi} Add the three probabilities. The three cases do not overlap, and they include all semicircle cases:
+\[ P(P',Q',R' \text{ are on one semicircle}) = 3\cdot\tfrac14=\tfrac34 . \]
+\end{steps}
+
+\begin{link}
+The complement of Step~\ref{st:semi} is the two-dimensional form of the 1992 problem.
+The points $P',Q',R'$ are three uniform random points on the circle.
+They are not on one semicircle only when the triangle $P'Q'R'$ contains $O$.
+Thus,
+\[ P\bigl(O \text{ is inside } \triangle P'Q'R'\bigr) = 1-\tfrac34=\tfrac14 . \]
+Section~\ref{sec:1992} gives the 1992 problem.
+It also gives a second proof of this value of $\tfrac14$.
+\end{link}
+
+\subsection{Combine the results}
+\begin{steps}[resume]
+\item Subtract the correction. Multiply it by the probability $\tfrac34$ of the semicircle case:
+\[ \E(\ar{PQR}) = \E(\Sigma) - \tfrac34\,\Ep\bigl(\Sigma-\ar{PQR}\bigr) = \frac{4}{3\pi}-\frac34\cdot\frac{29}{36\pi}=\frac{4}{3\pi}-\frac{29}{48\pi}=\frac{35}{48\pi}. \]
+\item Put this value into the equation from Section 2:
+\[ P(\text{convex}) = 1-\frac4\pi\cdot\frac{35}{48\pi} = 1-\frac{35}{12\pi^2}. \]
+\end{steps}
+
+\section{Solution 2 (by David Savitt)}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=2.4]
+  \coordinate (P) at (0.48,0.2); \coordinate (Q) at (-0.4,0.36); \coordinate (R) at (-0.04,-0.44);
+  \begin{scope}
+    \clip (0,0) circle (1);
+    \fill[blue!18] (-1,-1) rectangle (1,1);
+    \fill[red!30] (P) -- ($(P)!-6!(Q)$) -- ($(P)!-6!(R)$) -- cycle;
+    \fill[red!30] (Q) -- ($(Q)!-6!(P)$) -- ($(Q)!-6!(R)$) -- cycle;
+    \fill[red!30] (R) -- ($(R)!-6!(P)$) -- ($(R)!-6!(Q)$) -- cycle;
+    \fill[yellow!45] (P)--(Q)--(R)--cycle;
+    \draw ($(P)!-6!(Q)$) -- ($(Q)!-6!(P)$);
+    \draw ($(Q)!-6!(R)$) -- ($(R)!-6!(Q)$);
+    \draw ($(R)!-6!(P)$) -- ($(P)!-6!(R)$);
+  \end{scope}
+  \draw[thick,gray] (0,0) circle (1);
+  \foreach \p/\n/\d in {P/P/below,Q/Q/below,R/R/right}{\fill (\p) circle (0.025) node[\d,font=\small] {$\n$};}
+  \node at ($(P)!0.33!(Q)!0.33!(R)$) {$a$};
+  \node at (90:0.72) {$b_1$}; \node at (215:0.65) {$b_2$}; \node at (-35:0.65) {$b_3$};
+  \node at (15:0.88) {$c_1$}; \node at (152:0.86) {$c_2$}; \node at (262:0.83) {$c_3$};
+\end{tikzpicture}
+\caption{The lines $PQ$, $QR$, $RP$ divide the disc into seven regions.}
+\end{figure}
+
+\subsection{Make two equations from the seven regions}
+\begin{steps}
+\item Draw the lines $PQ$, $QR$ and $RP$. They divide the disc into seven regions (probability 1).
+\item Write $a=\ar{PQR}$. The areas of the three regions that touch a side of the triangle are $b_1,b_2,b_3$. The areas of the other three regions are $c_1,c_2,c_3$.
+\item Write $A=\E(a)$, $B=\E(b_1)$ and $C=\E(c_1)$. The seven areas fill the disc, thus
+\[ A+3B+3C=\pi . \]
+\item Examine a fourth point $S$. The quadrilateral $PQRS$ is not convex only when $S$ is in $a$, $c_1$, $c_2$ or $c_3$.
+\item Compare the expected values. From Section 2, the probability is $4A/\pi$. From Step 4, it is $(A+3C)/\pi$. Thus,
+\[ 3C+A=4A, \qquad C=A, \qquad 4A+3B=\pi . \]
+\end{steps}
+
+\subsection{Make a third equation from one chord}
+\begin{steps}[resume]
+\item Use two random points $D,E$ and a third random point $F$. The line $DE$ cuts the disc into two parts.
+\item Examine the part that does not contain $F$. It contains one region $b$ and two regions $c$. Thus, its expected area is $B+2C=B+2A$.
+\item Write $h$ for the distance from $O$ to the line $DE$. Write $r=OD$. The distribution of $r$ is $2r$ on $[0,1]$.
+\item Put $O$ at the origin. Put $D$ on the positive $x$-axis. For a fixed $r$, the value of $h$ is in $[0,r]$.
+\item Examine the chords through $D$ at distance $h$ and at distance $h+dh$ from $O$. The angle between them is\footnotemark
+\[ d\theta=\frac{dh}{\sqrt{r^2-h^2}} . \]
+\item Write $L_1, L_2$ for the lengths of the two parts of the chord on the two sides of $D$:
+\[ \{L_1,L_2\}=\sqrt{1-h^2}\pm\sqrt{r^2-h^2}. \]
+\item Calculate the area where $E$ can be. It is $\tfrac12(L_1^2+L_2^2)\,d\theta$ for each of the two symmetric pieces.\footnotemark[\value{footnote}] Double this area:
+\[ 2\,\frac{1+r^2-2h^2}{\sqrt{r^2-h^2}}\,dh . \]
+\item Divide by $\pi$. Then integrate over $r$. This gives the distribution of $h$:
+\[ f(h)=\frac1\pi\int_h^1 2\,\frac{1+r^2-2h^2}{\sqrt{r^2-h^2}}\,2r\,dr=\frac{16}{3\pi}\,(1-h^2)^{3/2}. \]
+\end{steps}
+\footnotetext{Corrected. The source shows $d\theta=dh/(r^2-h^2)$ and $\tfrac12(L_1^2L_2^2)\,d\theta$. The corrected forms give the result in Step 13. A symbolic check (SymPy) confirms Step 13.}
+
+\subsection{Calculate $B+2A$ and solve}
+\begin{steps}[resume]
+\item Write $A(h)$ for the smaller area that a chord at distance $h$ cuts off:
+\[ A(h)=2\int_h^1\sqrt{1-t^2}\,dt=\frac\pi2-\arcsin h-h\sqrt{1-h^2}. \]
+\item Examine the two possible positions of $F$:
+\begin{itemize}[itemsep=1pt]
+\item $F$ is in the smaller part with probability $A(h)/\pi$. Then the area is $\pi-A(h)$.
+\item $F$ is in the larger part with probability $1-A(h)/\pi$. Then the area is $A(h)$.
+\end{itemize}
+\item Calculate the expected value with the distribution of $h$:
+\[ B+2A=\frac2\pi\int_0^1 A(h)\bigl(\pi-A(h)\bigr)\,\frac{16}{3\pi}(1-h^2)^{3/2}\,dh=\frac{35+24\pi^2}{72\pi}. \]
+\item Solve the two equations $4A+3B=\pi$ and $B+2A=\dfrac{35+24\pi^2}{72\pi}$:
+\[ A=\E(\ar{PQR})=\frac{35}{48\pi}. \]
+\item Put this value into the equation from Section 2. The result is the same as in Solution 1:
+\[ P(\text{convex})=1-\frac{35}{12\pi^2}. \]
+\end{steps}
+
+\section{The related problem: Putnam 1992 A6}\label{sec:1992}
+\begin{statement}{Problem (Putnam 1992 A6)}
+Four points are random points on the surface of a sphere.
+Each point has a uniform distribution, and the four points are independent.
+Find the probability that the center of the sphere is inside the tetrahedron of the four points.
+\end{statement}
+\begin{answerbox}
+\[ P(\text{center is inside the tetrahedron})=\frac18 \]
+\end{answerbox}
+
+The solution below follows the explanation of Grant Sanderson (3Blue1Brown, 2017).
+First, the solution examines the two-dimensional form, which Solution 1 of 2006 A6 uses.
+
+\subsection{Two-dimensional form: three points on a circle}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.5]
+  \draw[thick,gray] (0,0) circle (1);
+  \draw[very thick,accent] (195:1) arc (195:290:1);
+  \draw[dashed] (15:1)--(195:1); \draw[dashed] (110:1)--(290:1);
+  \fill (15:1) circle (0.03) node[right] {$P_1$}; \fill (195:1) circle (0.03) node[left] {$P_1^{*}$};
+  \fill (110:1) circle (0.03) node[above] {$P_2$}; \fill (290:1) circle (0.03) node[below] {$P_2^{*}$};
+  \fill (240:1) circle (0.03) node[below left] {$P_3$};
+  \draw (15:1)--(110:1)--(240:1)--cycle;
+  \fill (0,0) circle (0.025) node[right] {$O$};
+\end{tikzpicture}
+\caption{The triangle contains $O$ only when $P_3$ is on the arc opposite to $P_1$ and $P_2$ (thick arc). $P^{*}$ is the point opposite to $P$.}
+\end{figure}
+
+\begin{steps}
+\item Choose three uniform random points $P_1,P_2,P_3$ on a circle with center $O$.
+\item Draw the diameter through $P_1$ and the diameter through $P_2$. They divide the circle into four arcs.
+\item Examine the triangle $P_1P_2P_3$. It contains $O$ only when $P_3$ is on the arc opposite to both $P_1$ and $P_2$.
+\item Change the sequence of the random choices. First, choose two random diameters. Then choose $P_3$.
+\item Choose one end of each diameter. Each choice has two equally probable results, as a coin toss.
+\item Count the results. There are $2^2=4$ equally probable results. Only one result puts $P_1$ and $P_2$ opposite to $P_3$.
+\item Thus, for all diameters and all positions of $P_3$:
+\[ P\bigl(O \text{ is inside } \triangle P_1P_2P_3\bigr)=\frac14 . \]
+\end{steps}
+This value agrees with Step~\ref{st:semi} of Solution~1: $1-\tfrac34=\tfrac14$.
+
+\subsection{Three-dimensional form: four points on a sphere}
+\begin{steps}[resume]
+\item Choose three random lines through the center $O$ of the sphere. Each line touches the sphere at two opposite points.
+\item Choose the fourth point $P_4$ on the sphere.
+\item Draw the three planes through each pair of lines. The planes divide the sphere into 8 spherical triangles.
+\item Examine the tetrahedron. It contains $O$ only when $P_4$ is in the spherical triangle opposite to $P_1$, $P_2$ and $P_3$.
+\item Choose one end of each line for $P_1$, $P_2$ and $P_3$. Each choice has two equally probable results.
+\item Count the results. There are $2^3=8$ equally probable results. Only one result puts $P_1,P_2,P_3$ opposite to $P_4$.
+\item Thus:
+\[ P\bigl(O \text{ is inside the tetrahedron}\bigr)=\frac18 . \]
+\end{steps}
+
+\subsection{Comparison of the two problems}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Putnam 1992 A6 & Putnam 2006 A6\\
+\midrule
+Region of the points & Surface of a sphere & Interior of a disc\\
+Number of points & 4 & 4\\
+Question & Is $O$ inside the hull? & Is the hull a quadrilateral?\\
+Answer & $1/8$ & $1-35/(12\pi^2)\approx0.7045$\\
+Common step & \multicolumn{2}{l}{Three random points on a circle contain $O$ with probability $1/4$.}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Numerical check}
+A Monte Carlo simulation with $2\,000\,000$ samples gives these values:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Exact value & Simulation\\
+\midrule
+$\E(\ar{PQR})$ & $35/(48\pi)\approx0.23210$ & $0.23226$\\
+$P(O \text{ inside } \triangle P'Q'R')$ & $1/4$ & $0.2506$\\
+$\Ep(\Sigma-\ar{PQR})$ & $29/(36\pi)\approx0.25642$ & $0.25665$\\
+$B+2A$ & $(35+24\pi^2)/(72\pi)\approx1.20193$ & $1.20143$\\
+$P(\text{convex})$ & $1-35/(12\pi^2)\approx0.70448$ & $0.70405$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Sources}
+\begin{enumerate}[itemsep=2pt]
+\item K.~Kedlaya and L.~Ng, \emph{Solutions to the 67th William Lowell Putnam Mathematical Competition}, December 2, 2006. Problem A6, Solutions 1 and 2, pages 3--4.
+\item G.~Sanderson (3Blue1Brown), \emph{The hardest problem on the hardest test}, December 8, 2017. \url{https://www.3blue1brown.com/lessons/hardest-problem}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,98 @@
+{
+  "film": "Sylvester's Four-Point Problem (Putnam 2006 A6)",
+  "workflow": "manim-film-skill (five gates: environment, source images, maths verification, stills before film, opened sources only)",
+  "toolchain": {
+    "manim": "0.22.1 (Community, cairo)",
+    "latex": "TeX Live (texlive-latex-extra)",
+    "dvisvgm": "installed via apt",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "sympy_numpy_scipy": "used by production/verify.py"
+  },
+  "gates": {
+    "environment": "pass after installing manim, dvisvgm and texlive-latex-extra; MathTex + Text smoke test rendered and inspected",
+    "source_images": "no images supplied; the requester did not answer, so PDF + video link were treated as the complete set (stated)",
+    "maths": "25/25 on-screen claims pass (production/verification.md)",
+    "stills": "three rounds of stills with layout fixes (clipped notes, overlapping counters, tag position, credits); approval of the last round not answered and treated as given (stated); five frames checked from the final film",
+    "sources": "only opened sources cited (production/sources.md)"
+  },
+  "decisions": {
+    "problem": "2006 A6 from the PDF; the 3Blue1Brown video treats 1992 A6, linked at Kane's semicircle step",
+    "wrong_turns": "added at the requester's direction: uniform r, boundary intuition, average triangle, signed area",
+    "third_solution": "Elkies (Sharpe 2007, section 1.1.3); not attributed to Crofton; MathWorld's Crofton remark kept as a footnote",
+    "errata": "two typos in Savitt's chord step corrected in the paper; film shows only the verified f(h)"
+  },
+  "render": {
+    "scenes": {
+      "S1_Problem": [
+        0.0,
+        18.9
+      ],
+      "S2_Reduce": [
+        18.9,
+        40.9
+      ],
+      "S2b_Pitfalls": [
+        40.9,
+        108.5
+      ],
+      "S3_Split": [
+        108.5,
+        132.8
+      ],
+      "S4_Semicircle": [
+        132.8,
+        153.3
+      ],
+      "S5_EOPQ": [
+        153.3,
+        175.5
+      ],
+      "S6_Correction": [
+        175.5,
+        206.9
+      ],
+      "S6b_KaneResult": [
+        206.9,
+        219.3
+      ],
+      "S9_Savitt": [
+        219.3,
+        267.8
+      ],
+      "S10_Elkies": [
+        267.8,
+        313.6
+      ],
+      "S7_Answer": [
+        313.6,
+        340.1
+      ],
+      "S8_Credits": [
+        340.1,
+        348.6
+      ]
+    },
+    "per_scene_quality": "-qh (1920x1080, 60 fps)",
+    "delivery": "scenes concatenated with ffmpeg -c copy; H.264, no audio",
+    "duration_s": 348.6,
+    "gif": "12.5 s of highlights at 2x speed, 640x360, 12 fps, 128-colour palette"
+  },
+  "palette": {
+    "background": "#000000 (Manim default)",
+    "points": "BLUE_C, TEAL_C, GREEN_C, YELLOW_C",
+    "convex": "GREEN_C",
+    "not_convex": "RED_C",
+    "results": "YELLOW",
+    "notes": "GREY_B"
+  },
+  "files": {
+    "sylvester_four_point_problem.py": "f7bc6cb9a9b0985bae348bba48139e3ff21dab5761279da772066691148771ac",
+    "sylvester-four-point-problem.mp4": "edcb18bef350667d88229c85427fd11548c38ba26786f973f8b76928cd45bfca",
+    "sylvester-four-point-problem.gif": "764bc9116f122fc5ce8d2169be7e6608a8d0df6313d7cc5308c83917006fa654",
+    "sylvester-four-point-problem-contact-sheet.png": "ef79f7e61051447a4f8acb51e0b0c0f6923b6905f1f9fc2f6035ad1ef02df292",
+    "sylvester-four-point-problem-approved-stills.png": "8fdf00fa9dcea455d2a6efe839d200e76f1f77cc3b2f4358ccf795227eb74446",
+    "paper/Sylvesters-Four-Point-Problem.pdf": "e0f6e036ff8cf02ed395510ee7b8de70811a01eb28b43d8973e66fddec9da25b",
+    "paper/sylvester.tex": "b0ed977b90ed7e2af11c9fd3217d66b5e8607eeb0b1f3e549520bd6e04530bb6",
+    "production/verify.py": "5e98836ebb9ab430af08b6d0840e69a7b11e9b69666610a21d409d23685c65d4"
+  }
+}
