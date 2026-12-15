@@ -79,3 +79,9 @@ allc=circ+[(15,4*I/15)]
 cots=[simplify((bb+bbar(bb,z))/2) for bb,z in allc]; coths=[simplify((bb-bbar(bb,z))/2) for bb,z in allc]
 chk("S26", cots==[0,1,1,2,8], f"cot = (b+b̄)/2 from (5.1): {cots}")
 chk("S27", coths==[-1,1,1,1,7], f"coth = (b-b̄)/2 from (7.1): {coths}")
+
+# CI: exit non-zero if any check failed
+import sys
+_failed = [r[0] for r in res if not r[1]]
+print(f"{len(res) - len(_failed)}/{len(res)} pass" + (f"; FAILED: {_failed}" if _failed else ""))
+sys.exit(1 if _failed else 0)

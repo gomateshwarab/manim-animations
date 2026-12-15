@@ -93,7 +93,7 @@
     "sylvester-four-point-problem-approved-stills.png": "8fdf00fa9dcea455d2a6efe839d200e76f1f77cc3b2f4358ccf795227eb74446",
     "paper/Sylvesters-Four-Point-Problem.pdf": "e0f6e036ff8cf02ed395510ee7b8de70811a01eb28b43d8973e66fddec9da25b",
     "paper/sylvester.tex": "b0ed977b90ed7e2af11c9fd3217d66b5e8607eeb0b1f3e549520bd6e04530bb6",
-    "production/verify.py": "5e98836ebb9ab430af08b6d0840e69a7b11e9b69666610a21d409d23685c65d4",
+    "production/verify.py": "f67c920218566fe2d4ac2475ddf65c615b099b55a27695c93d9a90ff8b880117",
     "sylvester_four_point_problem.lean": "368d3e9710e7a8a75a02559aa20ad75a8045c79510f0bd7013aa390c2fd5df37"
   },
   "lean": {

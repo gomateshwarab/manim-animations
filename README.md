@@ -1,5 +1,7 @@
 # Manim animations
 
+[![verify](https://github.com/gomateshwarab/manim-animations/actions/workflows/verify.yml/badge.svg)](https://github.com/gomateshwarab/manim-animations/actions/workflows/verify.yml)
+
 Ten math films made with [Manim Community Edition](https://www.manim.community/).
 
 | Folder | Film | What it shows |
@@ -16,6 +18,10 @@ Ten math films made with [Manim Community Edition](https://www.manim.community/)
 | `sylvester_four_point_problem/` | Sylvester's Four-Point Problem | Putnam 2006 A6: four random points in a disc form a convex quadrilateral with probability 1 − 35/(12π²) ≈ 0.7045. Four tempting wrong turns (uniform r ≈ 0.631, boundary intuition, an "average triangle" ≈ 0.548, signed area = 0), then three solutions to E[PQR] = 35/(48π): Kane's split about the centre, whose semicircle step (3/4) is the 2D form of Putnam 1992 A6, Savitt's seven regions, and Elkies's farthest point, ending on a live simulation. Written from scratch after Kedlaya & Ng's 2006 solutions in the style of 3Blue1Brown's *The hardest problem on the hardest test*, with every on-screen step checked by sympy or Monte Carlo, its prompt, paper and production JSON, contact sheet, approved stills an 8-page ASD-STE100 companion paper with the 1992 A6 statement and solution (`sylvester_four_point_problem/paper/`), and a Lean 4 companion (core Lean, not yet compiled). |
 
 Each folder holds the scene source, an MP4, a GIF and a description of the video.
+
+## Verification
+
+The `verify` workflow (`.github/workflows/verify.yml`) runs on every push and pull request that changes a `.lean` file, a `verify.py`, `lean-toolchain` or the workflow. It compiles every Lean companion with the version pinned in `lean-toolchain` (it fails on errors and on `sorry`), and it runs every `production/verify.py`, each of which exits non-zero if a check fails.
 
 `guides/Math-To-Manim-Build-Procedure-ASD-STE100.pdf` is a step-by-step procedure, in ASD-STE100, for building a repository like Math-To-Manim.
 
