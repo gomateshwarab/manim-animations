@@ -70,4 +70,4 @@ Make a Manim explainer from the question **"How does the set of all real numbers
 
 ## 7. Deliverables
 
-The film (`infinite-sets-same-cardinality.mp4`), the GIF, the contact sheet, the approved stills, the Manim source, `prompt.txt`, `paper.json`, `production/` (production.json, verify.py, verification.md, sources.md, render_all.sh) and README.md. The transcription PDF of the answer is kept out of the public repository (see `paper.json`).
+The film (`infinite-sets-same-cardinality.mp4`), the GIF, the contact sheet, the approved stills, the Manim source, `prompt.txt`, `paper.json`, `production/` (production.json, verify.py, verification.md, sources.md, render_all.sh) and README.md. A 3-page companion paper is in `paper/`. It was rewritten in new words with new figures rather than transcribed, so the full copyrighted answer is not republished (see `paper.json`).

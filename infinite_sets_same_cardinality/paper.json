@@ -20,6 +20,18 @@
       "use": "redrawn as vectors in S3_Matching and S4_FlippedNaturals"
     }
   ],
-  "not_included_in_repo": "The transcription PDF (Alon_Amit_Cardinality_Answer.pdf) and the cropped figures reproduce the full copyrighted answer, so they are kept out of this public repository.",
-  "verification": "18 on-screen steps checked against the transcribed answer or the requester's instructions; all pass (production/verification.md, production/verify.py)."
+  "verification": "18 on-screen steps checked against the transcribed answer or the requester's instructions; all pass (production/verification.md, production/verify.py).",
+  "companion_paper": {
+    "pdf_file": "paper/Infinite-Sets-Same-Cardinality.pdf",
+    "pdf_sha256": "f2b26121b136ef940118c11f69ea99d91db526ff16578fd9264f599ea78672a4",
+    "pages": 3,
+    "build": "python paper/build_paper.py (checks every number and identity with sympy, then draws the figures and writes the PDF)",
+    "figures": [
+      "paper/figures/fig1_two_sets.png",
+      "paper/figures/fig2_reciprocal_arcs.png",
+      "paper/figures/fig3_naturals_bijection.png"
+    ],
+    "relation_to_source": "Rewritten in new words with new figures drawn from the mathematics; no text or drawings copied from the answer. Adds Section 5 (n -> 1/n) and the explicit bijection tan(pi(x - 1/2)) from (0,1) onto R in Section 6.",
+    "why_rewritten": "A verbatim transcription would republish the full copyrighted answer in this public repository."
+  }
 }

@@ -75,6 +75,8 @@ If you render scenes in parallel, finish one render first so the LaTeX cache exi
 | `infinite-sets-same-cardinality-approved-stills.png` | The stills approved before the full render |
 | `infinite_sets_same_cardinality.py` | Manim source (9 scenes) |
 | `prompt.txt` | The brief that reproduces this film |
+| `paper/Infinite-Sets-Same-Cardinality.pdf` | 3-page companion paper, rewritten from Alon Amit's answer with new figures; adds the n ↦ 1/n bijection and tan(π(x − ½)) from (0, 1) onto ℝ |
+| `paper/build_paper.py` | Checks every number in the paper with sympy, draws the figures (`paper/figures/`) and builds the PDF |
 | `paper.json` | The source answer: author, question, where it was seen, which parts were available, and how each figure was used |
 | `infinite-sets-same-cardinality-production-request.md` | Brief, decisions, spec and scene plan |
 | `production/production.json` | Toolchain, gate results, decisions, scene timings, palette, file hashes |
