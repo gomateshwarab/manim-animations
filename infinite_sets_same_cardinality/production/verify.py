@@ -28,3 +28,9 @@ rec(16,"onto Y: f(n)=1/n by construction", sp.simplify((1/n).subs(n,n)-1/n)==0)
 s1=sp.solve(sp.Eq(1/sp.Symbol('t'),sp.Rational(3,10))); s2=sp.solve(sp.Eq(1/sp.Symbol('t'),1/sp.sqrt(2)))
 print("1/n=0.3 ->",s1,"  1/n=1/sqrt2 ->",s2)
 rec(17,"n=10/3 and n=sqrt2 are not natural", s1==[sp.Rational(10,3)] and not s1[0].is_integer and s2==[sp.sqrt(2)] and not s2[0].is_integer)
+
+# CI: exit non-zero if any check failed
+import sys
+_failed = [r[0] for r in R if not r[2]]
+print(f"{len(R) - len(_failed)}/{len(R)} pass" + (f"; FAILED: {_failed}" if _failed else ""))
+sys.exit(1 if _failed else 0)

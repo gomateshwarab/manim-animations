@@ -1,0 +1,59 @@
+name: verify
+
+# Compiles every Lean companion and runs every production/verify.py
+# whenever a Lean file, a verify script, the toolchain pin or this workflow changes.
+on:
+  push:
+    paths: ['**/*.lean', '**/verify.py', 'lean-toolchain', '.github/workflows/verify.yml']
+  pull_request:
+    paths: ['**/*.lean', '**/verify.py', 'lean-toolchain', '.github/workflows/verify.yml']
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: Lean companions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (uses the version in lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Show Lean version
+        run: lean --version
+      - name: Compile every .lean file
+        run: |
+          status=0
+          for f in $(git ls-files '*.lean'); do
+            echo "::group::$f"
+            out=$(lean "$f" 2>&1); rc=$?
+            echo "$out"
+            if [ $rc -ne 0 ]; then echo "::error file=$f::does not compile"; status=1; fi
+            if echo "$out" | grep -q "declaration uses 'sorry'"; then echo "::error file=$f::contains sorry"; status=1; fi
+            echo "::endgroup::"
+          done
+          exit $status
+
+  python:
+    name: Maths checks (verify.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy numpy scipy
+      - name: Run every production/verify.py (each must exit 0)
+        run: |
+          status=0
+          for f in $(git ls-files '*/production/verify.py'); do
+            dir=$(dirname "$(dirname "$f")")
+            echo "::group::$dir"
+            if ! (cd "$dir" && python production/verify.py); then
+              echo "::error file=$f::a check failed"; status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
