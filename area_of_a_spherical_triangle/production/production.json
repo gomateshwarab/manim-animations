@@ -1,0 +1,136 @@
+{
+  "film": "Area of a spherical triangle",
+  "toolchain": {
+    "manim": "0.22.1 (Community, Cairo)",
+    "latex": "pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)",
+    "dvisvgm": "3.2.1",
+    "ffmpeg": "6.1.1",
+    "lean": "not installed (release.lean-lang.org blocked by network proxy)"
+  },
+  "gates": {
+    "1_environment": "pass after installing manim, dvisvgm, pango/cairo headers; smoke test rendered",
+    "2_brief": "no image assets; title truthful; user's scene order used instead of the default wrong-turns plan",
+    "3_maths": "production/verify.py ALL PASS; Lean companion written, NOT compiled",
+    "4_stills": "round 1 stills -> user changes (no text animation in S1-S2, lune colours, pink T, octant check); round 2 stills; user then asked to render; after render, frame-by-frame check: S1-S2 captions change in one frame, no text animation",
+    "5_sources": "4 sources opened, logged in production/sources.md",
+    "6_package": "pushed to gomateshwarab/manim-animations, branch main, folder area_of_a_spherical_triangle/"
+  },
+  "errata": [
+    "User's polygon formula had '+ (n-2) pi'; film uses '- (n-2) pi' (checked)"
+  ],
+  "render": {
+    "quality": "1080p60",
+    "duration_s": 277.0
+  },
+  "scenes": [
+    {
+      "scene": "S1GreatCircle",
+      "start_s": 0.0
+    },
+    {
+      "scene": "S2Triangle",
+      "start_s": 16.3
+    },
+    {
+      "scene": "S3InclusionExclusion",
+      "start_s": 35.3
+    },
+    {
+      "scene": "S4Numbers",
+      "start_s": 61.9
+    },
+    {
+      "scene": "S5Lune",
+      "start_s": 86.4
+    },
+    {
+      "scene": "S6AreasObeyIE",
+      "start_s": 113.9
+    },
+    {
+      "scene": "S7ThreeSets",
+      "start_s": 130.9
+    },
+    {
+      "scene": "S8Algebra",
+      "start_s": 190.8
+    },
+    {
+      "scene": "S8bRightTriangle",
+      "start_s": 219.8
+    },
+    {
+      "scene": "S9Check",
+      "start_s": 243.1
+    },
+    {
+      "scene": "S11Polygon",
+      "start_s": 261.9
+    },
+    {
+      "scene": "S10Credits",
+      "start_s": 269.0
+    }
+  ],
+  "palette": {
+    "sphere": "BLUE_E",
+    "great_circles": "#E05A6A",
+    "sets_XYZ": [
+      "#4FC3F7",
+      "#FFB74D",
+      "#BA68C8"
+    ],
+    "angles": "TEAL_B",
+    "lunes_ABC": [
+      "BLUE_C",
+      "GREEN_C",
+      "YELLOW_C"
+    ],
+    "triangle_T": "#FF7EB6",
+    "accent": "YELLOW",
+    "right": "GREEN",
+    "notes": "GREY_B"
+  },
+  "sha256": {
+    "area_of_a_spherical_triangle.py": "209e84882f1481358c7b9f640ff4c4473cffd762bf763863b5442bf97a79ac0b",
+    "area_of_a_spherical_triangle.lean": "d35a4d021c4976e9b7761a36574b1287d69906ac6e9a4f138ff6bd9dc5fb67bd",
+    "area-of-a-spherical-triangle.mp4": "3aa55d421bf3bd1b4fc8f3b03070f3bc117391d4f9899fcd637da0060f8cd0b2",
+    "area-of-a-spherical-triangle.gif": "6931767c3ec0cde6527111e103b0463687d4a2e87e4250f2efd5d7202fe86f09",
+    "area-of-a-spherical-triangle-contact-sheet.png": "27eadea9fb401f8ba68ad0ee2dadb42723e0f0e604c70b9ffa93b33b8cbc2af5",
+    "area-of-a-spherical-triangle-approved-stills.png": "1a97902e7e208fee7f7b0c1d9fdda4365046557c8d9223171e2866b47a7507d3",
+    "paper/Area-of-a-Spherical-Triangle.pdf": "2acbab6f2a69ab2774742b720bf9584ece74c4a389f78259b3ed354c603f9930",
+    "paper/area_of_a_spherical_triangle.tex": "fe92daca252e9a566648d39f8c80fddbac835b4f4eac5e41b6343c97b55f861d",
+    "production/verify.py": "d40e211c520278cb868b2085bf81d390343d9cf6232e041dfdc932e64f4fa9a8",
+    "prompt.txt": "219b00ec88bcaccaffa9893beddf36cd3cb15299719ae913d21ec9e5240f3d10",
+    "paper.json": "5ddd053f3b1fcc45176e94d59c11c7e9b0a5cbcec9e0913bfefc4d8fc06e66a0"
+  },
+  "companion_paper": {
+    "file": "paper/Area-of-a-Spherical-Triangle.pdf",
+    "pages": 7,
+    "rewrite_of": "G. Van Brummelen, Heavenly Mathematics (2013), Ch. 7, pp. 110-113 (supplied as Girards_Theorem.pdf, not committed)"
+  },
+  "gif": {
+    "file": "area-of-a-spherical-triangle.gif",
+    "clips_s": [
+      [
+        22,
+        28
+      ],
+      [
+        96,
+        102
+      ],
+      [
+        156,
+        166
+      ],
+      [
+        231,
+        237
+      ]
+    ],
+    "speed": 2,
+    "width": 640,
+    "fps": 12
+  }
+}

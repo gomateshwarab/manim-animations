@@ -1,0 +1,78 @@
+{
+  "film": "Area of a spherical triangle",
+  "result": "T = r^2 (alpha + beta + gamma - pi)  (Girard's theorem); polygon: r^2 (sum alpha_i - (n-2) pi)",
+  "references": [
+    {
+      "title": "Heavenly Mathematics: The Forgotten Art of Spherical Trigonometry, Chapter 7: Areas, Angles, and Polyhedra",
+      "author": "Glen Van Brummelen",
+      "publisher": "Princeton University Press",
+      "year": 2013,
+      "pages": "110-113",
+      "provenance": "Supplied by the requester as Girards_Theorem.pdf (4 pages, excerpt). Book identified from the running heads and the JSTOR table of contents (https://www.jstor.org/stable/j.ctt1r2fvb). Not included in the repository (third-party copyright).",
+      "used_for": "rewritten as the companion paper: lune area, Girard's three-lune proof, history, polygon area via an interior point",
+      "errata": "none found; the page images were compared with the extracted text"
+    },
+    {
+      "title": "Inclusion–exclusion principle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Inclusion%E2%80%93exclusion_principle",
+      "used_for": "statement for three sets; validity for measures (areas)",
+      "scenes": [
+        "S3",
+        "S6"
+      ]
+    },
+    {
+      "title": "Geometry of the Sphere 3",
+      "author": "John C. Polking",
+      "date": "1999-04-15",
+      "institution": "Rice University",
+      "url": "https://www.math.csi.cuny.edu/~ikofman/Polking/gos3.html",
+      "original_url": "http://math.rice.edu/~pcmi/sphere/gos3.html",
+      "used_for": "area of a lune = 2 R^2 theta",
+      "scenes": [
+        "S5"
+      ]
+    },
+    {
+      "title": "Geometry of the Sphere 4",
+      "author": "John C. Polking",
+      "date": "1999-04-25",
+      "institution": "Rice University",
+      "url": "https://www.math.csi.cuny.edu/~ikofman/Polking/gos4.html",
+      "original_url": "http://math.rice.edu/~pcmi/sphere/gos4.html",
+      "used_for": "Girard's theorem by lunes; antipodal triangle has equal area",
+      "scenes": [
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "title": "Spherical trigonometry",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Spherical_trigonometry",
+      "used_for": "Girard's theorem and spherical excess",
+      "scenes": [
+        "S8",
+        "S10"
+      ]
+    }
+  ],
+  "provenance": "All sources opened in the production session on 2026-12-16. The three-hemisphere inclusion-exclusion arrangement is the film's own and is checked numerically in production/verify.py.",
+  "errata": [
+    {
+      "where": "user brief, polygon extension",
+      "as_given": "Area(R) = sum(alpha) + (n-2) pi",
+      "corrected": "Area(R) = r^2 (sum(alpha) - (n-2) pi)",
+      "check": "verify.py: random convex 4-, 5-, 7-gons; fan-of-triangles area equals the corrected form to 1e-9"
+    }
+  ],
+  "companion_paper": {
+    "file": "paper/Area-of-a-Spherical-Triangle.pdf",
+    "source": "paper/area_of_a_spherical_triangle.tex",
+    "pages": 7,
+    "style": "ASD-STE100 Simplified Technical English",
+    "content": "rewrite of Van Brummelen pp. 110-113 in new words, plus the film's inclusion-exclusion proof, the checks (film triangle, octant, Monte Carlo) and the polygon formula by two methods; figures are frames from the film",
+    "build": "cd paper && pdflatex area_of_a_spherical_triangle.tex && pdflatex area_of_a_spherical_triangle.tex"
+  }
+}

@@ -1,0 +1,15 @@
+Make a Manim Community film titled "Area of a spherical triangle" (black stage, LaTeX for all text, palette constants at the top).
+Order:
+1. A sphere of radius r; a small circle vs a great circle (plane through the centre). Text in scenes 1-2 appears instantly (no text animation).
+2. A spherical triangle ABC on the sphere (corners at 65N 20E, 5N 15W, 0N 65E), sides as great-circle arcs, angles alpha=86.9, beta=75.4, gamma=66.7 degrees (sum 229.0 > 180). Ask: what is the area T? T shaded pink.
+3. State the inclusion-exclusion principle for three sets X, Y, Z on a plane, with a Venn diagram and the "each piece counted once" tally (1; 2-1; 3-3+1).
+4. Check with numbers: regions 5,4,6 (single), 2,3,1 (pairs), 2 (triple): 10+11+12-4-5-3+2 = 23 = direct count.
+5. Step 1: area of a lune = theta/(2 pi) * 4 pi r^2 = 2 theta r^2 (animate theta to 2 pi; check theta = pi gives a hemisphere).
+6. Step 2: areas obey inclusion-exclusion (|.| becomes area; boundaries have zero area).
+7. Step 3: three sets, one per great circle: H_A = hemisphere bounded by circle BC containing A, etc. (each 2 pi r^2). Pairwise overlaps are lunes at A, B, C (blue, green, yellow): 2 alpha r^2, 2 beta r^2, 2 gamma r^2. Triple overlap = T (pink). Turn the sphere round: only the antipodal triangle T' (area T) is missed, so the union is 4 pi r^2 - T.
+8. Step 4: 4 pi r^2 - T = 3*2 pi r^2 - (2 alpha + 2 beta + 2 gamma) r^2 + T  =>  T = r^2 (alpha + beta + gamma - pi); our triangle ~ 0.854 r^2.
+9. Check: "the most right triangle in the world" (octant, three 90 degree angles): T = pi r^2 / 2 = 1/8 of the sphere; show the 8 copies.
+10. Check: Monte Carlo with random points on the sphere (seed 2026): 1.6336, 0.9299, 0.8822, 0.8639, 0.8516 for n = 1e2..1e6 vs 0.8545.
+11. Extension (equations only, ~5 s): spherical polygon, fan into n-2 triangles: Area(R) = r^2 (alpha_1 + ... + alpha_n - (n-2) pi); n = 3 gives Girard.
+12. Credits from the opened sources.
+Check every step in production/verify.py (sympy + numpy) and write a core Lean 4 companion.

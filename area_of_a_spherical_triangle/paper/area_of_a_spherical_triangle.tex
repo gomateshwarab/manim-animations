@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{B5651D}
+\definecolor{soft}{HTML}{EEF3F8}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+
+\newtcolorbox{statement}[1]{colback=soft,colframe=ink,fonttitle=\bfseries,title=#1,arc=2pt,boxrule=0.6pt}
+\newtcolorbox{note}[1]{colback=accent!8,colframe=accent,fonttitle=\bfseries,title=#1,arc=2pt,boxrule=0.6pt}
+\newtcolorbox{answerbox}{colback=white,colframe=accent,arc=2pt,boxrule=0.8pt,halign=center}
+
+\newlist{steps}{enumerate}{2}
+\setlist[steps,1]{label=\textbf{Step \arabic*.},ref=\arabic*,leftmargin=*,itemsep=4pt}
+
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{figures/#1}\caption{#3}\end{figure}}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries\color{ink} Area of a Spherical Triangle}\\[6pt]
+{\large Lunes, Girard's theorem, inclusion--exclusion, and spherical polygons}\\[4pt]
+{\normalsize Written in ASD-STE100 Simplified Technical English}
+\end{center}
+\vspace{4pt}
+
+\section*{About this document}
+This document is a rewrite of pages 110--113 of Chapter~7, \emph{Areas, Angles, and Polyhedra}, in
+Glen Van Brummelen, \emph{Heavenly Mathematics: The Forgotten Art of Spherical Trigonometry}
+(Princeton University Press, 2013).
+The rewrite uses new words and new figures.
+It is the companion paper to the Manim film \emph{Area of a spherical triangle}.
+
+The chapter proves Girard's theorem with three lunes.
+The film proves the same theorem with the inclusion--exclusion principle.
+This document gives the two proofs.
+It also gives the area of a spherical polygon.
+The chapter continues with Euler's polyhedral formula; this document does not include that part.
+
+The text obeys the ASD-STE100 rules:
+\begin{itemize}[itemsep=1pt]
+\item A procedure step has one instruction and a maximum of 20 words.
+\item A descriptive sentence has a maximum of 25 words.
+\item The text uses the active voice and the simple present tense.
+\item Mathematical names (for example, \emph{great circle}, \emph{lune}, \emph{hemisphere}) are technical names.
+\end{itemize}
+
+\paragraph{Units.} The chapter uses a sphere of radius 1 and measures angles in degrees.
+This document uses a sphere of radius $r$ and measures angles in radians.
+Table~\ref{tab:units} gives the two forms of each result.
+
+\begin{table}[H]\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Radius 1, degrees (chapter) & Radius $r$, radians (this document)\\
+\midrule
+Area of a lune & $\pi\theta/90$ & $2\theta r^2$\\
+Area of a triangle & $\frac{\pi}{180}(A+B+C-180^\circ)$ & $r^2(\alpha+\beta+\gamma-\pi)$\\
+Area of an $n$-gon & $\frac{\pi}{180}\bigl[\Sigma\text{angles}-(n-2)\cdot180^\circ\bigr]$ & $r^2\bigl(\Sigma\alpha_i-(n-2)\pi\bigr)$\\
+\bottomrule
+\end{tabular}
+\caption{The same results in the two systems of units.}\label{tab:units}
+\end{table}
+
+\section{Why the area is of interest}
+Usual trigonometry courses stop when they can solve a triangle from its sides and angles.
+The area of a spherical triangle comes after that point.
+The area has few practical uses.
+Land surveys seldom cover a region that is large enough to show the curvature of the Earth.
+Astronomers also do not need areas of the sky to calculate the positions of the planets.
+But the area gives a short route to some of the most important theorems in geometry.
+
+\section{Great circles and spherical triangles}
+A \emph{great circle} is the intersection of the sphere and a plane through the centre of the sphere.
+Its centre is the centre of the sphere, and its radius is $r$.
+On the sphere, great circles have the function of straight lines.
+
+Three great circles cut out a \emph{spherical triangle} $ABC$.
+The sides are arcs of great circles.
+The angle at a corner is the angle between the two great circles at that corner.
+In this document, the angles at $A$, $B$, $C$ are $\alpha$, $\beta$, $\gamma$, and the area is $T$.
+
+\fig{fig1_triangle.png}{0.62}{The spherical triangle of the film. The angles are $\alpha=86.9^\circ$, $\beta=75.4^\circ$, $\gamma=66.7^\circ$. Their sum is $229.0^\circ$, which is more than $180^\circ$.}
+
+\section{The area of a lune}
+\begin{statement}{Definition}
+A \emph{lune} is the part of the sphere between two great semicircles.
+The two semicircles meet at two antipodal points, at an angle $\theta$.
+\end{statement}
+
+\begin{steps}
+\item Compare the lune with the full sphere.
+\item Note that the area of the lune is proportional to $\theta$.
+  (Two lunes of angle $\theta$, side by side, make one lune of angle $2\theta$.)
+\item Note that $\theta=2\pi$ gives the full sphere, with area $4\pi r^2$.
+\item Thus the area of the lune is the fraction $\theta/2\pi$ of $4\pi r^2$:
+\end{steps}
+\begin{answerbox}
+$\displaystyle \text{Area(lune)}=\frac{\theta}{2\pi}\cdot 4\pi r^2 = 2\theta r^2 .$
+\end{answerbox}
+Check: $\theta=\pi$ gives $2\pi r^2$, which is a hemisphere.
+On a sphere of radius 1, with $\theta$ in degrees, the same formula is $\pi\theta/90$.
+
+\fig{fig3_lune.png}{0.62}{A lune of angle $\theta$. When $\theta$ increases to $2\pi$, the lune becomes the full sphere.}
+
+\section{Girard's theorem}
+\begin{statement}{Theorem (Girard)}
+A spherical triangle with angles $\alpha$, $\beta$, $\gamma$ on a sphere of radius $r$ has the area
+\[ T = r^2(\alpha+\beta+\gamma-\pi). \]
+\end{statement}
+The quantity $\alpha+\beta+\gamma-\pi$ is the \emph{spherical excess}.
+Thus the area is proportional to the amount by which the angle sum is more than $\pi$.
+
+\paragraph{History.}
+The theorem has the name of Albert Girard (1595--1632).
+Girard was a French mathematician who lived and worked in the Netherlands.
+He was one of the first persons to use the abbreviations sin, tan and sec.
+He gave the theorem in his book \emph{Invention nouvelle en l'alg\`ebre} (1629), not in his \emph{Trigonom\'etrie} (1626).
+Girard did not think that his own proof was satisfactory.
+Bonaventura Cavalieri published a complete proof three years later.
+
+\section{Proof 1: three lunes (the chapter's proof)}
+Let $A'$, $B'$, $C'$ be the antipodal points of $A$, $B$, $C$.
+\begin{steps}
+\item Extend the three sides of $ABC$ into full great circles.
+\item Extend the two sides from $A$ to $A'$. This gives a lune of angle $\alpha$ that contains $ABC$.
+\item Do the same at $B$ and at $C$. This gives lunes of angles $\beta$ and $\gamma$.
+\item Add the three lune areas. The triangle $ABC$ is in all three lunes.
+\end{steps}
+The three lunes contain $ABC$ three times. They also contain the three triangles $A'BC$, $AB'C$ and $ABC'$ one time each.
+Thus
+\[ 2\alpha r^2+2\beta r^2+2\gamma r^2 = 2T + \bigl(T+[A'BC]+[AB'C]+[ABC']\bigr). \]
+The triangle $A'BC$ is antipodal to $AB'C'$, so the two triangles have the same area.
+After this replacement, the four triangles in the parentheses make one hemisphere, with area $2\pi r^2$.
+Thus
+\[ 2r^2(\alpha+\beta+\gamma) = 2T + 2\pi r^2 \quad\Longrightarrow\quad T=r^2(\alpha+\beta+\gamma-\pi). \]
+
+\section{Proof 2: inclusion--exclusion (the film's proof)}
+\subsection{The principle}
+\begin{statement}{Inclusion--exclusion principle for three sets}
+\[ |X\cup Y\cup Z| = |X|+|Y|+|Z| - |X\cap Y|-|Y\cap Z|-|Z\cap X| + |X\cap Y\cap Z|. \]
+\end{statement}
+The formula counts each piece of the union one time:
+a piece in one set is counted $1$ time,
+a piece in two sets $2-1=1$ time,
+and a piece in all three sets $3-3+1=1$ time.
+
+\paragraph{Example.} Put the numbers 5, 4, 6 in the pieces that are in one set only,
+2, 3, 1 in the pieces that are in two sets only, and 2 in the centre (Figure~\ref{fig:numbers}).
+Then $|X|=10$, $|Y|=11$, $|Z|=12$, $|X\cap Y|=4$, $|Y\cap Z|=5$, $|Z\cap X|=3$ and $|X\cap Y\cap Z|=2$.
+The formula gives $10+11+12-4-5-3+2=23$.
+A direct count gives $5+4+6+2+3+1+2=23$.
+
+\begin{figure}[H]\centering\includegraphics[width=0.62\linewidth]{figures/fig2_numbers.png}
+\caption{The principle with numbers.}\label{fig:numbers}\end{figure}
+
+\paragraph{Areas.} The principle is also true when $|\cdot|$ is an area (more generally, any measure).
+Area adds over pieces that do not overlap, and the boundary curves have zero area.
+
+\subsection{Three sets on the sphere}
+Each side of the triangle is part of a great circle, and each great circle cuts the sphere into two hemispheres.
+\begin{steps}
+\item Let $H_A$ be the hemisphere of circle $BC$ that contains $A$.
+\item Let $H_B$ be the hemisphere of circle $CA$ that contains $B$.
+\item Let $H_C$ be the hemisphere of circle $AB$ that contains $C$.
+\end{steps}
+Then the six terms of the principle are areas that we know:
+\begin{itemize}[itemsep=2pt]
+\item Each hemisphere: $|H_A|=|H_B|=|H_C|=2\pi r^2$.
+\item Each pair overlaps in the lune at one corner:
+  $|H_B\cap H_C|=2\alpha r^2$, $|H_C\cap H_A|=2\beta r^2$, $|H_A\cap H_B|=2\gamma r^2$ (Figure~\ref{fig:lunes}).
+\item All three overlap exactly in the triangle: $|H_A\cap H_B\cap H_C|=T$.
+\item A point is in no set only if it is in the antipodal triangle $A'B'C'$, which has area $T$ (Figure~\ref{fig:antipodal}).
+  Thus $|H_A\cup H_B\cup H_C| = 4\pi r^2-T$.
+\end{itemize}
+
+\begin{figure}[H]\centering\includegraphics[width=0.95\linewidth]{figures/fig4_lunes.png}
+\caption{The lunes at $A$, $B$ and $C$: the overlaps $H_B\cap H_C$, $H_C\cap H_A$ and $H_A\cap H_B$.}\label{fig:lunes}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.62\linewidth]{figures/fig5_antipodal.png}
+\caption{The back of the sphere. The union of the three hemispheres misses only the antipodal triangle $T'$.}\label{fig:antipodal}\end{figure}
+
+\subsection{The algebra}
+\begin{steps}
+\item Put the six areas into the principle:
+  \[ 4\pi r^2 - T = 3\cdot 2\pi r^2 - (2\alpha r^2+2\beta r^2+2\gamma r^2) + T. \]
+\item Add $T$ to the two sides and use $6\pi r^2-4\pi r^2=2\pi r^2$:
+  \[ 2T = 2r^2(\alpha+\beta+\gamma) - 2\pi r^2. \]
+\item Divide by 2:
+\end{steps}
+\begin{answerbox}
+$T = r^2(\alpha+\beta+\gamma-\pi).$
+\end{answerbox}
+
+\begin{note}{The two proofs are one idea}
+Proof~1 adds the three lunes and removes the extra copies of $T$.
+Proof~2 does the same bookkeeping with the principle.
+In Proof~2, the antipodal triangle appears as the part that the union misses.
+\end{note}
+
+\section{Checks}
+\paragraph{The film's triangle.} The corners are at $65^\circ$N $20^\circ$E, $5^\circ$N $15^\circ$W and $0^\circ$ $65^\circ$E.
+The angle sum is $228.96^\circ$. The excess is $48.96^\circ = 0.8545$ rad. Thus $T\approx 0.854\,r^2$.
+An independent formula for the solid angle gives the same value.
+
+\paragraph{The most right triangle.} Put the corners on the three coordinate axes.
+Each angle is $90^\circ=\pi/2$. Thus
+\[ T=r^2\bigl(3\cdot\tfrac{\pi}{2}-\pi\bigr)=\tfrac{\pi}{2}r^2,\qquad \frac{T}{4\pi r^2}=\frac18 . \]
+The three coordinate great circles cut the sphere into 8 equal triangles, which agrees (Figure~\ref{fig:octant}).
+
+\begin{figure}[H]\centering\includegraphics[width=0.62\linewidth]{figures/fig6_octant.png}
+\caption{A triangle with three right angles is $1/8$ of the sphere.}\label{fig:octant}\end{figure}
+
+\paragraph{Random points.} Put $n$ uniform random points on the unit sphere (seed 2026).
+Then $T\approx 4\pi\times(\text{number inside})/n$.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & inside & $T/r^2$\\
+\midrule
+100 & 13 & 1.6336\\
+1\,000 & 74 & 0.9299\\
+10\,000 & 702 & 0.8822\\
+100\,000 & 6\,875 & 0.8639\\
+1\,000\,000 & 67\,766 & 0.8516\\
+\midrule
+\multicolumn{2}{@{}l}{Girard} & 0.8545\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Spherical polygons}
+\begin{statement}{Theorem}
+A convex spherical polygon with $n$ sides and angles $\alpha_1,\dots,\alpha_n$ has the area
+\[ \text{Area}(R)=r^2\bigl(\alpha_1+\alpha_2+\dots+\alpha_n-(n-2)\pi\bigr). \]
+\end{statement}
+
+\paragraph{Method of the chapter.}
+\begin{steps}
+\item Select a point inside the polygon.
+\item Connect the point to each corner. This gives $n$ triangles.
+\item Add the $n$ triangle areas: $r^2\bigl(\text{sum of all triangle angles} - n\pi\bigr)$.
+\item Note that the angles at the inside point add to $2\pi$.
+\item Note that the other triangle angles add to the polygon angles.
+\end{steps}
+Thus $\text{Area}(R)=r^2\bigl(\Sigma\alpha_i + 2\pi - n\pi\bigr) = r^2\bigl(\Sigma\alpha_i-(n-2)\pi\bigr)$.
+
+\paragraph{Method of the film.}
+Cut the polygon from the corner $P_1$ into $n-2$ triangles $T_1,\dots,T_{n-2}$.
+The triangle angles add to the polygon angles, so
+\[ \text{Area}(R)=\sum_{k=1}^{n-2} r^2(a_k+b_k+c_k-\pi) = r^2\Bigl(\sum_i\alpha_i-(n-2)\pi\Bigr). \]
+For $n=3$ this is Girard's theorem.
+A plane polygon has the angle sum $(n-2)\pi$.
+Thus the term in parentheses is the \emph{spherical excess of the polygon}.
+
+\begin{note}{Sign}
+The sign in front of $(n-2)\pi$ is minus.
+With a plus sign, $n=3$ does not give Girard's theorem.
+A numerical check with random convex 4-gons, 5-gons and 7-gons agrees with the minus sign to $10^{-9}$.
+\end{note}
+
+\section*{Sources}
+\begin{itemize}[itemsep=2pt]
+\item G. Van Brummelen, \emph{Heavenly Mathematics: The Forgotten Art of Spherical Trigonometry}, Princeton University Press, 2013, Chapter 7, pp.\ 110--113 (the rewritten text).
+\item J. C. Polking, \emph{Geometry of the Sphere}, parts 3 and 4, Rice University, 1999 (the lune and Girard's theorem).
+\item Wikipedia, \emph{Inclusion--exclusion principle} and \emph{Spherical trigonometry}.
+\end{itemize}
+The figures are frames from the film. The numerical checks are in \texttt{production/verify.py}.
+
+\end{document}
