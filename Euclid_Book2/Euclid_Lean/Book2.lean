@@ -3,3 +3,8 @@ import Book2.Prop02
 import Book2.Prop03
 import Book2.Prop04
 import Book2.Prop05
+import Book2.Prop06
+import Book2.Prop07
+import Book2.Prop08
+import Book2.Prop09
+import Book2.Prop10

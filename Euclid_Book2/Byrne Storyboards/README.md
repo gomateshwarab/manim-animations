@@ -1,4 +1,4 @@
-# Byrne storyboards — Book II, Propositions 1–5
+# Byrne storyboards — Book II, Propositions 1–10
 
 `Euclid Book II 1-5 Byrne storyboards.html` is the frame-by-frame storyboard the five Book II films were built from:
 each frame's figure in Byrne's colours, what is drawn, the caption, Byrne's coloured equation, and a note
@@ -11,3 +11,17 @@ coordinates and checks each area, length and wrong-turn value (43 checks) before
 Where the films differ from the storyboard: wrong-turn crosses sit beside the value in the right column
 (not on the figure), shapes are highlighted in their own colours, construction lines stay above highlighted
 pieces, and the II.1 figure is drawn larger.
+
+## Propositions 6–10
+
+`Euclid Book II 6-10 Byrne storyboards.html` is the storyboard for II.6–II.10 (99 frames), with the same
+parts, plus a Byrne-versus-Joyce citation table for each proposition. `source/6-10/` regenerates it:
+`cd "source/6-10" && python3 build.py`. `verify.py` checks every identity and number with sympy (68 checks),
+and the build checks each figure and caption (126 checks) before writing the page.
+
+Where Byrne and Joyce differ: Byrne proves II.8 with II.4 and II.7, while Joyce's text uses an eight-piece
+gnomon (shown as an extra frame); Joyce's II.10 needs Postulate 5 for the meeting point G, which Byrne skips.
+
+Where the films differ from this storyboard: captions name lines by colour (letters stay off), wrong-turn
+crosses sit beside the value in the right column, a few construction lines in II.9 and II.10 are black so
+that one colour always means one length, and II.10's title card is scaled to fit its long enunciation.
