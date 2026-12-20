@@ -1,0 +1,88 @@
+# Builds the Lean 4 companion files of the Euclid films (Euclid_Book2/Euclid_Lean):
+# SystemE and Book I from LeanEuclid, Book II written for this series.
+# Adapted from LeanEuclid's own CI (pinned cvc5 1.2.1 and z3 4.13.2, smt-portfolio 1.0.0).
+name: Euclid Lean
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Euclid_Book2/Euclid_Lean/**"
+      - ".github/workflows/euclid-lean.yml"
+  pull_request:
+    paths:
+      - "Euclid_Book2/Euclid_Lean/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        working-directory: Euclid_Book2/Euclid_Lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned SMT solvers
+        run: |
+          mkdir -p "$RUNNER_TEMP/solvers" && cd "$RUNNER_TEMP/solvers"
+          curl -fL --retry 3 -o cvc5.zip https://github.com/cvc5/cvc5/releases/download/cvc5-1.2.1/cvc5-Linux-x86_64-static.zip
+          curl -fL --retry 3 -o z3.zip https://github.com/Z3Prover/z3/releases/download/z3-4.13.2/z3-4.13.2-x64-glibc-2.35.zip
+          echo '6d44abc233980a14d72cc5809287d27c3335b1d6ee863381d0b5ffcbd0d8de56  cvc5.zip' | sha256sum -c -
+          echo '642f569aa40ef3d1727ad3cdb8c7f5145ed1a58e0b49e89b46878326fe111b61  z3.zip' | sha256sum -c -
+          unzip -q cvc5.zip && unzip -q z3.zip
+          echo "$PWD/cvc5-Linux-x86_64-static/bin" >> "$GITHUB_PATH"
+          echo "$PWD/z3-4.13.2-x64-glibc-2.35/bin" >> "$GITHUB_PATH"
+
+      - name: Install smt-portfolio
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install smt-portfolio==1.0.0
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Configure Lean shared libraries
+        timeout-minutes: 10
+        run: |
+          elan toolchain install "$(cat lean-toolchain)"
+          lean_prefix="$(lean --print-prefix)"
+          test -f "$lean_prefix/lib/lean/libLake_shared.so"
+          echo "LD_LIBRARY_PATH=$lean_prefix/lib/lean${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+
+      - name: Restore compiled Lean dependencies
+        id: lean-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: Euclid_Book2/Euclid_Lean/.lake
+          key: ${{ runner.os }}-euclid-lean-${{ hashFiles('Euclid_Book2/Euclid_Lean/lean-toolchain', 'Euclid_Book2/Euclid_Lean/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-euclid-lean-${{ hashFiles('Euclid_Book2/Euclid_Lean/lean-toolchain', 'Euclid_Book2/Euclid_Lean/lake-manifest.json') }}-
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build Book II
+        id: build2
+        run: lake build Book2
+
+      - name: Check Book II has no sorry
+        run: "! grep -n sorry Book2/*.lean"
+
+      - name: Build Book I (LeanEuclid)
+        id: build1
+        run: lake build Book
+
+      - name: Save compiled Lean dependencies
+        if: always() && steps.build2.outcome != 'skipped' && steps.build2.outcome != 'cancelled' && steps.lean-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: Euclid_Book2/Euclid_Lean/.lake
+          key: ${{ steps.lean-cache.outputs.cache-primary-key }}
