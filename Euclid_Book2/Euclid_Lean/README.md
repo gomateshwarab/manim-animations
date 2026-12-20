@@ -4,6 +4,7 @@ Lean 4 companion files for the Byrne-style Euclid films.
 
 - `SystemE/`, `Book/` — from **LeanEuclid** (github.com/loganrjmurphy/LeanEuclid; Murphy, Yang et al., ICML 2024; MIT licence),
   System E (Avigad, Dean & Mumma 2009), Lean 4.19.0, Mathlib v4.19.0. Book I proofs unchanged.
+- `UniGeo/Relations.lean` — from LeanEuclid; SystemE's SMT translator imports it.
 - `Book2/` — Book II, written for this series on the same `SystemE` library. See `INDEX.csv`.
 
 ## Book II in System E

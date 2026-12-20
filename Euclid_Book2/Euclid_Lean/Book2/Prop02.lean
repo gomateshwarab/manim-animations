@@ -1,6 +1,6 @@
 -- Film: II.2 Square Into Two Rectangles.mp4   (scene II2SquareIntoTwoRectangles in byrne_book2.py)
 -- Proof: written for this series, System E (LeanEuclid's SystemE library, Lean 4.19.0)
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-20 (GitHub Actions, workflow euclid-lean.yml)
 --
 -- Book II in System E's length form. Euclid's "rectangle contained by x and y" is |x| * |y|:
 -- that is the content of SystemE's axiom rectangle_area (added by LeanEuclid for I.47), which

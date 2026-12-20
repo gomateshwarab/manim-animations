@@ -20,5 +20,5 @@ Render, e.g.: `manim -qh byrne_book2.py II1RectangleIntoStrips -o "II.1 Rectangl
 
 `Euclid_Lean/` holds the Lean 4 project: `SystemE/` and `Book/` from LeanEuclid (MIT), and
 `Book2/Prop01–05.lean`, written for this series in System E's length form ("rectangle contained by x, y" = |x|·|y|,
-per SystemE's `rectangle_area`). No `sorry`. **Not yet compiled**: the Mathlib cache was not reachable where they
-were written. Build with `cd Euclid_Lean && lake exe cache get && lake build Book2`, or `compile_euclid.ipynb` in Colab.
+per SystemE's `rectangle_area`). No `sorry`. Compiled with Lean 4.19.0 by `.github/workflows/euclid-lean.yml`, which builds
+Book II and then Book I on every push that changes `Euclid_Lean/`. Build locally with `cd Euclid_Lean && lake exe cache get && lake build Book2`, or `compile_euclid.ipynb` in Colab.
