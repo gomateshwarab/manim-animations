@@ -8,4 +8,6 @@ Open it in a browser.
 `source/` regenerates the page: `cd source && python3 build.py`. `props.py` builds every figure from
 coordinates and checks each area, length and wrong-turn value (43 checks) before writing the page.
 
-The films changed a few things from the storyboard; see the films' commit and `../README.md`.
+Where the films differ from the storyboard: wrong-turn crosses sit beside the value in the right column
+(not on the figure), shapes are highlighted in their own colours, construction lines stay above highlighted
+pieces, and the II.1 figure is drawn larger.
