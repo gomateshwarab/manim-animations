@@ -1,5 +1,5 @@
-# Builds the Lean 4 companion files of the Euclid films (Euclid_Book2/Euclid_Lean):
-# SystemE and Book I from LeanEuclid, Book II written for this series.
+# Builds the Lean 4 companion files of the Euclid films, one job per book:
+#   Euclid_Book1/Euclid_Lean  (Book I, LeanEuclid)   and   Euclid_Book2/Euclid_Lean  (Book II, this series).
 # Adapted from LeanEuclid's own CI (pinned cvc5 1.2.1 and z3 4.13.2, smt-portfolio 1.0.0).
 name: Euclid Lean
 
@@ -7,11 +7,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "Euclid_Book2/Euclid_Lean/**"
+      - "Euclid_Book*/Euclid_Lean/**"
       - ".github/workflows/euclid-lean.yml"
   pull_request:
     paths:
-      - "Euclid_Book2/Euclid_Lean/**"
+      - "Euclid_Book*/Euclid_Lean/**"
   workflow_dispatch:
 
 permissions:
@@ -19,11 +19,18 @@ permissions:
 
 jobs:
   build:
+    name: Build ${{ matrix.lib }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { dir: Euclid_Book1/Euclid_Lean, lib: Book }
+          - { dir: Euclid_Book2/Euclid_Lean, lib: Book2 }
     defaults:
       run:
-        working-directory: Euclid_Book2/Euclid_Lean
+        working-directory: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@v4
 
@@ -61,28 +68,24 @@ jobs:
         id: lean-cache
         uses: actions/cache/restore@v4
         with:
-          path: Euclid_Book2/Euclid_Lean/.lake
-          key: ${{ runner.os }}-euclid-lean-${{ hashFiles('Euclid_Book2/Euclid_Lean/lean-toolchain', 'Euclid_Book2/Euclid_Lean/lake-manifest.json') }}-${{ github.sha }}
+          path: ${{ matrix.dir }}/.lake
+          key: ${{ runner.os }}-${{ matrix.lib }}-${{ hashFiles(format('{0}/lean-toolchain', matrix.dir), format('{0}/lake-manifest.json', matrix.dir)) }}-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-euclid-lean-${{ hashFiles('Euclid_Book2/Euclid_Lean/lean-toolchain', 'Euclid_Book2/Euclid_Lean/lake-manifest.json') }}-
+            ${{ runner.os }}-${{ matrix.lib }}-${{ hashFiles(format('{0}/lean-toolchain', matrix.dir), format('{0}/lake-manifest.json', matrix.dir)) }}-
 
       - name: Get Mathlib cache
         run: lake exe cache get
 
-      - name: Build Book II
-        id: build2
-        run: lake build Book2
+      - name: Build ${{ matrix.lib }}
+        id: build
+        run: lake build ${{ matrix.lib }}
 
-      - name: Check Book II has no sorry
-        run: "! grep -n sorry Book2/*.lean"
-
-      - name: Build Book I (LeanEuclid)
-        id: build1
-        run: lake build Book
+      - name: Check no sorry
+        run: "! grep -rn sorry ${{ matrix.lib }}/"
 
       - name: Save compiled Lean dependencies
-        if: always() && steps.build2.outcome != 'skipped' && steps.build2.outcome != 'cancelled' && steps.lean-cache.outputs.cache-hit != 'true'
+        if: always() && steps.build.outcome != 'skipped' && steps.build.outcome != 'cancelled' && steps.lean-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: Euclid_Book2/Euclid_Lean/.lake
+          path: ${{ matrix.dir }}/.lake
           key: ${{ steps.lean-cache.outputs.cache-primary-key }}

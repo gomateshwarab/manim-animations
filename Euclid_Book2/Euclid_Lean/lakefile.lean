@@ -8,9 +8,6 @@ package «lib» where
 lean_lib SystemE {
 }
 
-lean_lib Book {
-}
-
 lean_lib Book2 {
 }
 

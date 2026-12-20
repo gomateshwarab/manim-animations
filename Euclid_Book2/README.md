@@ -18,7 +18,7 @@ Render, e.g.: `manim -qh byrne_book2.py II1RectangleIntoStrips -o "II.1 Rectangl
 
 ## Lean
 
-`Euclid_Lean/` holds the Lean 4 project: `SystemE/` and `Book/` from LeanEuclid (MIT), and
+`Euclid_Lean/` holds the Lean 4 project: `SystemE/` from LeanEuclid (MIT), and
 `Book2/Prop01–05.lean`, written for this series in System E's length form ("rectangle contained by x, y" = |x|·|y|,
 per SystemE's `rectangle_area`). No `sorry`. Compiled with Lean 4.19.0 by `.github/workflows/euclid-lean.yml`, which builds
-Book II and then Book I on every push that changes `Euclid_Lean/`. Build locally with `cd Euclid_Lean && lake exe cache get && lake build Book2`, or `compile_euclid.ipynb` in Colab.
+it on every push that changes it. Book I's Lean files are in `Euclid_Book1/Euclid_Lean`. Build locally with `cd Euclid_Lean && lake exe cache get && lake build Book2`, or `compile_euclid.ipynb` in Colab.
