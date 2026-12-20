@@ -15,6 +15,11 @@ says: the area of a right-angled parallelogram is the product of its sides. Each
 this length form, and proved from `between_if` (lengths add along a line) and `ring`. That proves the
 statement; it does not formalise Euclid's dissection of the figure, which the films show.
 
+II.11–II.14 use right triangles. Book I (with `proposition_47`) is a separate Lake project in `Euclid_Book1/Euclid_Lean`,
+so each right triangle enters as a named hypothesis `h47…` stating I.47 for it, and the proofs use `linear_combination`.
+II.13 has two theorems: `proposition_13` (perpendicular inside, Joyce's case) and `proposition_13'` (outside, Byrne's
+second figure). II.14 takes the figure-to-rectangle step (I.45) as the hypothesis `area = |be| * |ed|`.
+
 II.5 gives its configuration as `between a c d ∧ between c d b ∧ |ac| = |cb|` (C the midpoint, D between C and B).
 
 ## Build

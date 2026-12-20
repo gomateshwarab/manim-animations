@@ -1,4 +1,4 @@
-# Byrne storyboards — Book II, Propositions 1–10
+# Byrne storyboards — Book II, Propositions 1–14
 
 `Euclid Book II 1-5 Byrne storyboards.html` is the frame-by-frame storyboard the five Book II films were built from:
 each frame's figure in Byrne's colours, what is drawn, the caption, Byrne's coloured equation, and a note
@@ -25,3 +25,17 @@ gnomon (shown as an extra frame); Joyce's II.10 needs Postulate 5 for the meetin
 Where the films differ from this storyboard: captions name lines by colour (letters stay off), wrong-turn
 crosses sit beside the value in the right column, a few construction lines in II.9 and II.10 are black so
 that one colour always means one length, and II.10's title card is scaled to fit its long enunciation.
+
+## Propositions 11–14
+
+`Euclid Book II 11-14 Byrne storyboards.html` is the storyboard for II.11–II.14 (75 frames), with a Byrne-versus-Joyce
+citation table for each proposition. `source/11-14/` regenerates it: `cd "source/11-14" && python3 build.py`
+(needs sympy). `verify.py` checks every identity and every number on the page (44 checks) before it is written.
+
+Where Byrne and Joyce differ: Joyce cites I.47 in II.11 and I.12 for the perpendiculars in II.12 and II.13, which
+Byrne leaves out; Joyce's II.13 covers only the perpendicular falling inside, while Byrne adds the outside case;
+Byrne cites Post. 3 for the semicircle in II.14, and Joyce cites I.3 for EF = ED.
+
+Where the films differ from this storyboard: captions name lines by colour (letters stay off); II.11's third wrong
+turn shows only the cut, so the swung point stays clear of the badge; lines sit above the coloured pieces in II.11;
+II.14's figure sits under the rectangle, and the closing square is drawn beside the rectangle.

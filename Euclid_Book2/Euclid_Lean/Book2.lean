@@ -8,3 +8,7 @@ import Book2.Prop07
 import Book2.Prop08
 import Book2.Prop09
 import Book2.Prop10
+import Book2.Prop11
+import Book2.Prop12
+import Book2.Prop13
+import Book2.Prop14
