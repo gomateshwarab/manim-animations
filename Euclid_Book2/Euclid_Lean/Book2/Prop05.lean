@@ -8,6 +8,7 @@
 -- The proof uses only between_if (lengths add along a line) and ring arithmetic. It proves the
 -- statement, not Euclid's dissection of the figure; the film shows the dissection.
 import SystemE
+import Mathlib.Tactic.Ring
 
 -- Configuration: ab is cut equally at c (|ac| = |cb|) and unequally at d, with d between c and b.
 -- It is given as  between a c d ∧ between c d b ∧ |ac| = |cb|  (these imply between a c b).

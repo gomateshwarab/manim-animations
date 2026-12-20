@@ -8,6 +8,7 @@
 -- The proof uses only between_if (lengths add along a line) and ring arithmetic. It proves the
 -- statement, not Euclid's dissection of the figure; the film shows the dissection.
 import SystemE
+import Mathlib.Tactic.Ring
 
 namespace Elements.Book2
 
