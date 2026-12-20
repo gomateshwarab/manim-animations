@@ -1,0 +1,6 @@
+Proposition,Film title,Lean file,Theorems,Imports
+II.1,II.1 Rectangle Into Strips,Book2/Prop01.lean,Elements.Book2.proposition_1,
+II.2,II.2 Square Into Two Rectangles,Book2/Prop02.lean,Elements.Book2.proposition_2,
+II.3,II.3 Whole Times a Part,Book2/Prop03.lean,Elements.Book2.proposition_3; Elements.Book2.proposition_3',
+II.4,II.4 Square of a Sum,Book2/Prop04.lean,Elements.Book2.proposition_4,
+II.5,II.5 Equal and Unequal Cuts,Book2/Prop05.lean,Elements.Book2.proposition_5,
