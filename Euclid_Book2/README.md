@@ -1,9 +1,10 @@
-# Euclid's Elements, Book II, Propositions 1–14
+# Euclid's Elements, Book II, Definitions and Propositions 1–14
 
 Films in Oliver Byrne's colours (1080p, 60 fps), built on `Oliver_Byrne_theme.py`.
 
 | Film | Scene |
 |---|---|
+| II.0a The 2 Definitions.mp4 | `II0TheTwoDefinitions` (`II0_definitions.py`) |
 | II.1 Rectangle Into Strips.mp4 | `II1RectangleIntoStrips` |
 | II.2 Square Into Two Rectangles.mp4 | `II2SquareIntoTwoRectangles` |
 | II.3 Whole Times a Part.mp4 | `II3WholeTimesAPart` |
@@ -22,6 +23,11 @@ Films in Oliver Byrne's colours (1080p, 60 fps), built on `Oliver_Byrne_theme.py
 Each film: title, statement, three wrong turns and a scorecard, construction, proof rows, a moving check,
 a small-number check, Q.E.D. Every step holds 5 s. Proof steps checked against D. E. Joyce's edition.
 
+The definitions film follows the Book I film `I.0a The 35 Definitions`: title, a one-rectangle hook, an act bar
+(Rectangle · Gnomon), Byrne's wording on screen, three wrong turns spread through the film, a moving check, a
+small-number panel, a recap, and a "Definitions I–II" end card (no Q.E.D., as in Book I's definitions film).
+Render: `manim -qh II0_definitions.py II0TheTwoDefinitions -o "II.0a The 2 Definitions"`.
+
 Render, e.g.: `manim -qh byrne_book2.py II1RectangleIntoStrips -o "II.1 Rectangle Into Strips"`
 (needs Manim Community, LaTeX and dvisvgm). `caption_check.py` checks that no caption is shrunk.
 
@@ -35,7 +41,7 @@ the foot past the end of the base. Render, e.g. `manim -qh II13.py Prop13AcuteDe
 ## Lean
 
 `Euclid_Lean/` holds the Lean 4 project: `SystemE/` from LeanEuclid (MIT), and
-`Book2/Prop01–14.lean`, written for this series in System E's length form ("rectangle contained by x, y" = |x|·|y|,
+`Book2/Defs.lean` and `Book2/Prop01–14.lean`, written for this series in System E's length form ("rectangle contained by x, y" = |x|·|y|,
 per SystemE's `rectangle_area`). No `sorry`. II.11–II.14 need right angles: since Book I's I.47 is not in this project,
 each right triangle they use enters as a named hypothesis (`h47…`) stating Pythagoras for it. Compiled with Lean 4.19.0 by `.github/workflows/euclid-lean.yml`, which builds
 it on every push that changes it. Book I's Lean files are in `Euclid_Book1/Euclid_Lean`. Build locally with `cd Euclid_Lean && lake exe cache get && lake build Book2`, or `compile_euclid.ipynb` in Colab.

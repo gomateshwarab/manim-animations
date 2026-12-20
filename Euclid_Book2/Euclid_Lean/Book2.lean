@@ -1,3 +1,4 @@
+import Book2.Defs
 import Book2.Prop01
 import Book2.Prop02
 import Book2.Prop03

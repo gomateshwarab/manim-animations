@@ -20,6 +20,11 @@ so each right triangle enters as a named hypothesis `h47…` stating I.47 for it
 II.13 has two theorems: `proposition_13` (perpendicular inside, Joyce's case) and `proposition_13'` (outside, Byrne's
 second figure). II.14 takes the figure-to-rectangle step (I.45) as the hypothesis `area = |be| * |ed|`.
 
+`Defs.lean` (Book II's definitions): `definition_1` restates `rectangle_area` in Euclid's words and `definition_1_square`
+adds Byrne's square case; `definition_2` defines the gnomon as the whole less the corner piece it wraps and shows it is the
+other piece plus both complements, with the film's numbers (`definition_2_film`, `definition_2_moving`). The complements'
+equality is I.43, not in this project.
+
 II.5 gives its configuration as `between a c d ∧ between c d b ∧ |ac| = |cb|` (C the midpoint, D between C and B).
 
 ## Build

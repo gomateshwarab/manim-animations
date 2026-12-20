@@ -13,3 +13,4 @@ II.11,II.11 Golden Cut of a Line,Book2/Prop11.lean,Elements.Book2.proposition_11
 II.12,II.12 Obtuse Triangle Excess,Book2/Prop12.lean,Elements.Book2.proposition_12,
 II.13,II.13 Acute Triangle Deficit,Book2/Prop13.lean,Elements.Book2.proposition_13; Elements.Book2.proposition_13',
 II.14,II.14 Squaring a Rectilinear Figure,Book2/Prop14.lean,Elements.Book2.proposition_14,
+II Defs,II.0a The 2 Definitions,Book2/Defs.lean,Elements.Book2.definition_1; Elements.Book2.definition_1_square; Elements.Book2.definition_2; Elements.Book2.definition_2_film; Elements.Book2.definition_2_moving,
