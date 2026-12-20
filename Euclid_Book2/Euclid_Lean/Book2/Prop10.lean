@@ -1,6 +1,6 @@
 -- Film: II.10 Extended Parts Doubled.mp4   (scene Prop10ExtendedPartsDoubled in II10.py)
 -- Proof: written for this series, System E (LeanEuclid's SystemE library, Lean 4.19.0)
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-20 (GitHub Actions, workflow euclid-lean.yml, run 50619391784)
 --
 -- Book II in System E's length form. Euclid's "rectangle contained by x and y" is |x| * |y|:
 -- that is the content of SystemE's axiom rectangle_area (added by LeanEuclid for I.47), which
