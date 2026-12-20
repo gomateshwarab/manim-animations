@@ -1,6 +1,6 @@
 -- Film: II.0a The 2 Definitions.mp4   (scene II0TheTwoDefinitions in II0_definitions.py)
 -- Proof: written for this series, System E (LeanEuclid's SystemE library, Lean 4.19.0)
--- Status: NOT YET COMPILED (this sandbox cannot reach the Mathlib cache; euclid-lean.yml builds it on push)
+-- Status: compiled with Lean 4.19.0 on 2026-12-20 (GitHub Actions, workflow euclid-lean.yml, run 50658106463)
 --
 -- Book II's two definitions in System E's length form.
 -- Def. 1: the rectangle contained by two adjacent sides is |x| * |y|. That is SystemE's axiom
