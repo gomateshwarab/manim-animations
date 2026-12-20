@@ -1,6 +1,6 @@
 -- Film: II.12 Obtuse Triangle Excess.mp4   (scene Prop12ObtuseExcess in II12.py)
 -- Proof: written for this series, System E (LeanEuclid's SystemE library, Lean 4.19.0)
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-20 (GitHub Actions, workflow euclid-lean.yml, run 50643158536)
 --
 -- Book II in System E's length form. Euclid's "rectangle contained by x and y" is |x| * |y|
 -- (SystemE's axiom rectangle_area gives a right-angled parallelogram's area as the product of its sides).
