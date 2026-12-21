@@ -1,6 +1,6 @@
 -- Film: III.0a The 12 Definitions.mp4   (scene III0TheTwelveDefinitions in III0_definitions.py)
 -- Proof: written for this series, System E (LeanEuclid's SystemE library, Lean 4.19.0)
--- Status: NOT YET COMPILED (this sandbox cannot reach the Mathlib cache; the euclid-lean.yml workflow builds it)
+-- Status: compiled with Lean 4.19.0 on 2026-12-21 (GitHub Actions, workflow euclid-lean.yml, run 50855089165)
 --
 -- Book III's twelve definitions in System E. Joyce has eleven; Def. 12 (concentric circles) is Byrne's.
 -- System E has no arcs, segments of circles or sectors as objects, so Defs. 6, 7, 9 and 10 are kept to
