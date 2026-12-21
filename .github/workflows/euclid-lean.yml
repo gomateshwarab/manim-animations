@@ -1,5 +1,6 @@
 # Builds the Lean 4 companion files of the Euclid films, one job per book:
-#   Euclid_Book1/Euclid_Lean  (Book I, LeanEuclid)   and   Euclid_Book2/Euclid_Lean  (Book II, this series).
+#   Euclid_Book1/Euclid_Lean  (Book I, LeanEuclid),  Euclid_Book2/Euclid_Lean  (Book II)  and
+#   Euclid_Book3/Euclid_Lean  (Book III, this series).
 # Adapted from LeanEuclid's own CI (pinned cvc5 1.2.1 and z3 4.13.2, smt-portfolio 1.0.0).
 name: Euclid Lean
 
@@ -28,6 +29,7 @@ jobs:
         include:
           - { dir: Euclid_Book1/Euclid_Lean, lib: Book }
           - { dir: Euclid_Book2/Euclid_Lean, lib: Book2 }
+          - { dir: Euclid_Book3/Euclid_Lean, lib: Book3 }
     defaults:
       run:
         working-directory: ${{ matrix.dir }}

@@ -1,0 +1,2 @@
+Proposition,Film title,Lean file,Theorems,Imports
+III.Defs,III.0a The 12 Definitions,Book3/Defs.lean,Elements.Book3.definition_1; Elements.Book3.definition_2; Elements.Book3.definition_3; Elements.Book3.definitions_4_5_film; Elements.Book3.definition_4_slant; Elements.Book3.definition_11_symm; Elements.Book3.definitions_8_9_11_film; Elements.Book3.definition_8_moving; Elements.Book3.definition_10_film; Elements.Book3.definition_12_symm; Elements.Book3.definition_12,
