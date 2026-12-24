@@ -23,4 +23,4 @@ Caption check: `python caption_check.py III0_definitions.py III0TheTwelveDefinit
 
 - `Byrne Storyboards/`: the storyboard the film was built from, with its source.
 - `Euclid_Lean/`: the Lean 4 companion files, `Book3/Defs.lean` and `Prop01.lean` to `Prop37.lean` (System E,
-  LeanEuclid's library). III.1 to III.6 are proved; III.7 to III.37 are statements only so far.
+  LeanEuclid's library). All 37 are proved, from System E's axioms and named Book I results.

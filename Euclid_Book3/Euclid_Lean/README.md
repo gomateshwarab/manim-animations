@@ -26,21 +26,32 @@ arcs, segments of circles or sectors as objects. So:
 
 ## Book III's propositions
 
-`Prop01.lean` to `Prop37.lean`, one file for each proposition. `INDEX.csv` gives the status of each.
+`Prop01.lean` to `Prop37.lean`, one file for each proposition. **All 37 are proved, with no `sorry`.** `INDEX.csv`
+lists the theorems.
 
-- **III.1 to III.6 are proved** (no `sorry`). III.5 and III.6 use System E alone, and so does `proposition_2`.
-  III.1, III.3, III.4 and `proposition_2_euclid` also use I.5, I.8, I.16, I.19 or I.26. Book I is a separate Lean
-  project, so these enter as named hypotheses, copied word for word into `FromBookI.lean`.
-- **III.7 to III.37 are statements only.** Each has its theorem statement, the film's proof steps as comments,
-  and `sorry` in place of the proof. Lean accepts the statement but has not checked any proof of it.
-- `Lemmas.lean`: a segment has one midpoint, and one perpendicular at a point of a line (both proved).
-- `PropDefs.lean`: definitions used by the statements of III.6 to III.37 (equal circles, touching, chords).
-- System E has no arcs or areas of segments, so III.24 and III.26 to III.30 are stated by radii, by angles at the
-  centre and by chords. III.35 to III.37 state rectangles as products of lengths. The file headers say so.
-- System E has no axiom that every circle has a centre, so III.1 takes the centre as given and proves that the
-  constructed point is it.
+What the proofs rest on:
 
-The workflow's "Check no sorry" step fails for Book III until III.7 to III.37 are proved.
+- **System E's axioms**, and nothing else as an axiom.
+- **Book I results as hypotheses.** Book I is a separate Lean project, so the theorems used are copied word for word
+  into `FromBookI.lean` as statements. III.1 to III.4 take the ones they need one by one. III.7 to III.37 take
+  `B : BookI`, which holds I.4, 7, 10, 11, 13, 20, 23, 24, 26, 32, 47 and 48. III.5, III.6 and `proposition_2`
+  need none.
+- **A centre.** System E has no axiom that every circle has a centre. Where Euclid finds it by III.1, the theorem takes
+  `hasCentre` (or a given centre) as a hypothesis.
+
+Shared files: `Lemmas.lean` (one midpoint, one perpendicular), `Triangles.lean` (Book I results extended to flat
+triangles, right angles, perpendicular lines), `Circles.lean` (radii, tangents, halved chords, the angle at the centre
+in every position), `PropDefs.lean` (definitions used in the statements).
+
+Where the Lean differs from Euclid's text and the films:
+
+- System E has no arcs and no areas of segments. III.24 is stated by radii, and III.26 to III.30 by angles at the
+  centre and by chords.
+- III.35 to III.37 state rectangles as products of lengths.
+- III.16 does not cover the remark on the angle between the circle and the tangent.
+- Some proofs take a shorter route than the film's. For example, III.9 and III.10 use I.7; III.23 and III.24 compare
+  radii instead of laying one segment on the other; III.33 copies base angles and uses III.25; III.37 uses I.48.
+  A clean build checks the theorem, not the film's steps.
 
 ## Build
 

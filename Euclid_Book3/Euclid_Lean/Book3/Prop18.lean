@@ -1,20 +1,19 @@
 -- Film: III.18 Tangent Is Perpendicular to the Radius.mp4   (scene III18 in III18.py)
--- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346),
---         with a "declaration uses sorry" warning: Lean accepts the statement, the proof is not done.
--- Book I results the proof will need (a separate Lean project, so not imported): I.12, I.17, I.19
+-- Proof: written for this series, System E. No unfinished steps.
+-- Status: NOT YET COMPILED
+-- Note: the Book I results used are one named hypothesis, `B : BookI`; see `FromBookI.lean`.
 import SystemE
-import Book3.PropDefs
+import Book3.Circles
+import Mathlib.Tactic.Linarith
 
 namespace Elements.Book3
 
-theorem proposition_18 : ∀ (f c d : Point) (DE : Line) (α : Circle),
+theorem proposition_18 (B : BookI) : ∀ (f c d : Point) (DE : Line) (α : Circle),
   f.isCentre α ∧ touchesAt DE α c ∧ distinctPointsOnLine c d DE →
-  ∠ f:c:d = ∟ :=
-by
-  -- What is missing: the whole proof. The film follows these steps.
-  -- Suppose fg is the perpendicular, with g not c.
-  -- The angle at c is acute, so |(f─c)| > |(f─g)|, yet g is outside the circle.
-  sorry
+  ∠ f:c:d = ∟ := by
+  rintro f c d DE α ⟨hf, ht, ⟨_, dL, cd⟩⟩
+  have fc := (on_ne_in ht.2.1 (center_inside_circle f α hf)).symm
+  obtain ⟨M, m1, m2⟩ := line_from_points f c fc
+  exact (touches_perp B hf ht m1 m2).symm.2.2 f d m1 dL fc cd.symm
 
 end Elements.Book3

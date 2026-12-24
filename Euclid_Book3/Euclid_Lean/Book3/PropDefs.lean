@@ -8,6 +8,9 @@ that measure the arcs; each file says how.
 
 namespace Elements.Book3
 
+/-- The circle has a centre (I. Def. 15). System E has no axiom that says so. -/
+def hasCentre (α : Circle) : Prop := ∃ o : Point, o.isCentre α
+
 /-- III. Def. 1: circles with centres `a`, `b` are equal when their radii are equal. -/
 abbrev equalCircles (a b : Point) (α β : Circle) : Prop :=
   a.isCentre α ∧ b.isCentre β ∧ ∀ p q : Point, p.onCircle α ∧ q.onCircle β → |(a─p)| = |(b─q)|

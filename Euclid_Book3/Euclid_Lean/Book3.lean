@@ -2,6 +2,8 @@ import Book3.Defs
 import Book3.PropDefs
 import Book3.FromBookI
 import Book3.Lemmas
+import Book3.Triangles
+import Book3.Circles
 import Book3.Prop01
 import Book3.Prop02
 import Book3.Prop03
