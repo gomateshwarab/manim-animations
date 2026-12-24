@@ -1,6 +1,6 @@
 -- Film: IV.1 Fit a Given Line in a Circle.mp4   (scene IV1FitLine in IV1.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606)
 -- Note: I.3 (Book I, a separate Lean project) enters as the named hypothesis `hI3`; see `FromBookI.lean`.
 -- Note: That the two circles meet, which Euclid does not prove, is proved here.
 import SystemE

@@ -1,6 +1,6 @@
 -- Film: IV.4 Inscribe a Circle in a Triangle.mp4   (scene IV4Incircle in IV4.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606)
 -- Note: the Book I results used are named hypotheses: `B : BookI` (`Book3/FromBookI.lean`) and `hI9 : I9` (`FromBookI.lean`).
 -- Note: That the two bisectors meet, which Euclid does not prove, is proved here from Post. 5 (`lines_intersect`).
 import SystemE

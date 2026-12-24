@@ -1,7 +1,6 @@
 -- Film: IV.16 Inscribe a Regular 15-gon in a Circle.mp4   (scene IV16FifteenGon in IV16.py)
 -- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: NOT YET COMPILED against SystemE and Mathlib (the Mathlib cache download is blocked in the workspace).
---         The statement type-checks in Lean 4.19.0 against stand-in definitions (CheckStatements.lean).
+-- Status: the statement is compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606); the proof is not written.
 -- Uses: III.27, III.28, III.29, III.30, IV.1, IV.2, IV.11
 -- Plan, following the film's steps:
 --   Triangle (IV.2) and pentagon (IV.11) from one corner; difference of arcs (1/15, or half of

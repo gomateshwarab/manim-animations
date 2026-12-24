@@ -1,9 +1,11 @@
 Proposition,Film title,Lean file,Theorems,Imports,Status
-IV.1,IV.1 Fit a Given Line in a Circle,Book4/Prop01.lean,Elements.Book4.proposition_1,Book4.Defs,statement only (sorry)
-IV.2,IV.2 Inscribe a Similar Triangle in a Circle,Book4/Prop02.lean,Elements.Book4.proposition_2,Book4.Defs,statement only (sorry)
-IV.3,IV.3 Circumscribe a Similar Triangle About a Circle,Book4/Prop03.lean,Elements.Book4.proposition_3,Book4.Defs,statement only (sorry)
-IV.4,IV.4 Inscribe a Circle in a Triangle,Book4/Prop04.lean,Elements.Book4.proposition_4,Book4.Defs,statement only (sorry)
-IV.5,IV.5 Circumscribe a Circle About a Triangle,Book4/Prop05.lean,Elements.Book4.proposition_5,Book4.Defs,statement only (sorry)
+IV.defs,,Book4/Defs.lean,(definitions),Book3.PropDefs,definitions
+IV.lemmas,,Book4/Lemmas.lean,(shared lemmas),BookI; I.9,proved (Book I results as named hypotheses)
+IV.1,IV.1 Fit a Given Line in a Circle,Book4/Prop01.lean,Elements.Book4.proposition_1,I.3,proved (Book I results as named hypotheses)
+IV.2,IV.2 Inscribe a Similar Triangle in a Circle,Book4/Prop02.lean,Elements.Book4.proposition_2,BookI; III.32,proved (Book I results as named hypotheses)
+IV.3,IV.3 Circumscribe a Similar Triangle About a Circle,Book4/Prop03.lean,Elements.Book4.proposition_3,BookI; I.9,proved (Book I results as named hypotheses)
+IV.4,IV.4 Inscribe a Circle in a Triangle,Book4/Prop04.lean,Elements.Book4.proposition_4,BookI; I.9,proved (Book I results as named hypotheses)
+IV.5,IV.5 Circumscribe a Circle About a Triangle,Book4/Prop05.lean,Elements.Book4.proposition_5,BookI; III.25,proved (Book I results as named hypotheses)
 IV.6,IV.6 Inscribe a Square in a Circle,Book4/Prop06.lean,Elements.Book4.proposition_6,Book4.Defs,statement only (sorry)
 IV.7,IV.7 Circumscribe a Square About a Circle,Book4/Prop07.lean,Elements.Book4.proposition_7,Book4.Defs,statement only (sorry)
 IV.8,IV.8 Inscribe a Circle in a Square,Book4/Prop08.lean,Elements.Book4.proposition_8,Book4.Defs,statement only (sorry)

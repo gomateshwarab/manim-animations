@@ -1,6 +1,6 @@
 -- Film: IV.5 Circumscribe a Circle About a Triangle.mp4   (scene IV5Circumcircle in IV5.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606)
 -- Note: the Book I results used are named hypotheses: `B : BookI` (`Book3/FromBookI.lean`).
 -- Note: The construction and proof are those of III.25: two sides halved at right angles (I.10, I.11), equal lines (I.4).
 -- Note: That the two perpendiculars meet, which Euclid does not prove, is proved there.

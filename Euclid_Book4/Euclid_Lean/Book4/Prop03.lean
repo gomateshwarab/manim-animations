@@ -1,6 +1,6 @@
 -- Film: IV.3 Circumscribe a Similar Triangle About a Circle.mp4   (scene IV3CircumscribeTriangle in IV3.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606)
 -- Note: the Book I results used are named hypotheses: `B : BookI` (`Book3/FromBookI.lean`) and `hI9 : I9` (`FromBookI.lean`).
 -- Note: The film copies the outside angles at the centre. Here each is halved first, and the second tangent is the
 -- Note:       reflection of the first in the line to the corner. The figure is the same.

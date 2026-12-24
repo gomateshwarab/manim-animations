@@ -1,3 +1,5 @@
+-- Status: compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606)
+--
 -- Shared steps for IV.1 to IV.5, proved from System E, Book III's lemmas and the Book I results in `FromBookI.lean`.
 import SystemE
 import Book3.Circles
