@@ -1,6 +1,6 @@
 -- Film: III.2 Line Joining Two Points on Circumference Lies Within the Circle.mp4   (scene in III2.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346)
 -- Note: System E takes this fact as an axiom (`circle_points_between`), so `proposition_2` is one step.
 --       `proposition_2_euclid` is Euclid's own argument, for a centre off the line, with I.5, I.16 and I.19
 --       (Book I, a separate Lean project) as named hypotheses; see `FromBookI.lean`.

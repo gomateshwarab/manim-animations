@@ -1,6 +1,6 @@
 -- Film: III.5 Two intersecting Circles will Have Separate Centres.mp4   (scene in III5.py)
 -- Proof: written for this series, System E. No unfinished steps, nothing assumed from Book I.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346)
 import SystemE
 
 namespace Elements.Book3

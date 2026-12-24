@@ -1,6 +1,7 @@
 -- Film: III.8 Longest and Shortest Lines from Outside Points.mp4   (scene III8 in III8.py)
 -- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346),
+--         with a "declaration uses sorry" warning: Lean accepts the statement, the proof is not done.
 -- Note: The order is stated by the angle at the centre, which covers the far side (e, f) and the near side (k, l) alike.
 -- Book I results the proof will need (a separate Lean project, so not imported): I.4, I.20, I.21, I.23, I.24
 import SystemE

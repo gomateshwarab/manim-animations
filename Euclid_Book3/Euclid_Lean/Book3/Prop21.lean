@@ -1,6 +1,7 @@
 -- Film: III.21 Angles in the Same Segment Are Equal.mp4   (scene III21 in III21.py)
 -- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346),
+--         with a "declaration uses sorry" warning: Lean accepts the statement, the proof is not done.
 import SystemE
 import Book3.PropDefs
 import Book3.Prop20

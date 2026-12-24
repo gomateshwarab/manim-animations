@@ -1,6 +1,6 @@
 -- Film: III.6 Touching Circles Have Different Centres.mp4   (scene III6 in III6.py)
 -- Proof: written for this series, System E. No unfinished steps, nothing assumed from Book I.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346)
 import SystemE
 import Book3.PropDefs
 

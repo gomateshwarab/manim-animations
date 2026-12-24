@@ -1,6 +1,6 @@
 -- Film: III.1 Finding the Centre of a Circle.mp4   (scene in III1.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346)
 -- Note: I.8 (Book I, a separate Lean project) enters as the named hypothesis `hI8`; see `FromBookI.lean`.
 -- Note: System E has no axiom that every circle has a centre, so a centre `g` is given, as Euclid does in I. Def. 15.
 --       The theorem says that the constructed point is that centre.

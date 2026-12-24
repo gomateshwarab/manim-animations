@@ -1,4 +1,4 @@
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346)
 --
 -- The Book I results that III.1 to III.5 use. Book I is a separate Lean project (Euclid_Book1/Euclid_Lean), so its
 -- theorems can't be imported here. Each statement below is copied word for word from that project's theorem

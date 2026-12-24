@@ -1,4 +1,4 @@
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346)
 --
 -- Two facts that Euclid reads off the figure and that System E does not list, proved here from its axioms:
 -- a segment has only one midpoint, and only one perpendicular can be drawn to a line at a point.

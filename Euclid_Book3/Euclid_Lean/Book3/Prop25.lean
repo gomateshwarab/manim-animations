@@ -1,6 +1,7 @@
 -- Film: III.25 Completing a Circle from Its Segment.mp4   (scene III25 in III25.py)
 -- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346),
+--         with a "declaration uses sorry" warning: Lean accepts the statement, the proof is not done.
 -- Note: The given segment enters through three of its points.
 import SystemE
 import Book3.PropDefs

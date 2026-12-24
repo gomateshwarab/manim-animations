@@ -1,6 +1,6 @@
 -- Film: III.3 Straight Line Bisecting a Chord of a Circle is Perpendicular to it.mp4   (scene in III3.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346)
 -- Note: I.5, I.8 and I.26 (Book I, a separate Lean project) are named hypotheses; see `FromBookI.lean`.
 -- Note: as in Euclid, the line passes through the centre `e` and the chord does not.
 import SystemE

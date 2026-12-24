@@ -1,6 +1,7 @@
 -- Film: III.24 Similar Segments on Equal Chords Are Equal.mp4   (scene III24 in III24.py)
 -- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346),
+--         with a "declaration uses sorry" warning: Lean accepts the statement, the proof is not done.
 -- Note: Equality of the segments is stated as equality of their circles' radii on equal chords, since System E has no areas for segments.
 import SystemE
 import Book3.PropDefs

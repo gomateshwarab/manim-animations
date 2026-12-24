@@ -1,6 +1,6 @@
 -- Film: III.4 Two Intersecting Chords do not Bisect.mp4   (scene in III4.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346)
 -- Note: uses III.3, so I.5, I.8 and I.26 (Book I, a separate Lean project) are named hypotheses; see `FromBookI.lean`.
 -- Note: the chords do not both pass through the centre. One of them may, which is the case Byrne adds.
 import SystemE

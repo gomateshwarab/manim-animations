@@ -1,6 +1,7 @@
 -- Film: III.35 Intersecting Chords Have Equal Rectangles.mp4   (scene III35 in III35.py)
 -- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51634502346),
+--         with a "declaration uses sorry" warning: Lean accepts the statement, the proof is not done.
 -- Note: Rectangles are stated as products of lengths. II.5 is then algebra.
 -- Book I results the proof will need (a separate Lean project, so not imported): I.47
 import SystemE
