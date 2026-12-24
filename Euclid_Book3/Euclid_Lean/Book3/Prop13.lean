@@ -1,6 +1,6 @@
 -- Film: III.13 Circles Touch at Only One Point.mp4   (scene III13 in III13.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `FromBookI.lean`.
 -- Note: The first hypothesis says that the circles do not cut: β is nowhere outside α, or nowhere inside it.
 -- Note: System E has no axiom that every circle has a centre, so `hasCentre` is a hypothesis (I. Def. 15).

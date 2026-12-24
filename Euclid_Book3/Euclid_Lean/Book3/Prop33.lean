@@ -1,6 +1,6 @@
 -- Film: III.33 Building a Segment Containing a Given Angle.mp4   (scene III33 in III33.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `FromBookI.lean`.
 import SystemE
 import Book3.Circles

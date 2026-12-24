@@ -1,4 +1,4 @@
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 --
 -- Circle facts for III.7 to III.37: radii, tangents, halved chords, and the angle at the centre against the angle at
 -- the circumference in every position (the content of III.20 and III.31).

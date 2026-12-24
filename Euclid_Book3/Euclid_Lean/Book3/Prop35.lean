@@ -1,6 +1,6 @@
 -- Film: III.35 Intersecting Chords Have Equal Rectangles.mp4   (scene III35 in III35.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `FromBookI.lean`.
 -- Note: Rectangles are stated as products of lengths. II.5 is then algebra.
 -- Note: System E has no axiom that every circle has a centre, so `hasCentre` is a hypothesis (I. Def. 15).

@@ -1,4 +1,4 @@
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 --
 -- Triangle facts for III.7 to III.37, proved from System E and the Book I results in `FromBookI.lean`.
 -- Euclid's I.4, I.8, I.20, I.24 are stated for proper triangles. Here they are extended to the flat cases (three points

@@ -1,6 +1,6 @@
 -- Film: III.25 Completing a Circle from Its Segment.mp4   (scene III25 in III25.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `FromBookI.lean`.
 -- Note: The given segment enters through three of its points.
 import SystemE

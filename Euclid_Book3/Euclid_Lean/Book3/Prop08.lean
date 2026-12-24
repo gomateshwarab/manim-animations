@@ -1,6 +1,6 @@
 -- Film: III.8 Longest and Shortest Lines from Outside Points.mp4   (scene III8 in III8.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `FromBookI.lean`.
 -- Note: The order is stated by the angle at the centre, which covers the far side (e, f) and the near side (k, l) alike.
 import SystemE

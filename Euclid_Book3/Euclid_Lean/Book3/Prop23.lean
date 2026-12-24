@@ -1,6 +1,6 @@
 -- Film: III.23 Similar Segments on One Chord Coincide.mp4   (scene III23 in III23.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `FromBookI.lean`.
 -- Note: Two similar segments are given by the equal angles they hold (III. Def. 11).
 -- Note: System E has no axiom that every circle has a centre, so `hasCentre` is a hypothesis (I. Def. 15).

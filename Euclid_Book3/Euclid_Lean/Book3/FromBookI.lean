@@ -1,4 +1,4 @@
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 2026-12-24 (GitHub Actions, workflow euclid-lean.yml, run 51641446059)
 --
 -- The Book I results that Book III uses. Book I is a separate Lean project (Euclid_Book1/Euclid_Lean). Each statement
 -- below is copied word for word from that project's theorem (LeanEuclid, MIT licence) as a `Prop`. A Book III theorem
