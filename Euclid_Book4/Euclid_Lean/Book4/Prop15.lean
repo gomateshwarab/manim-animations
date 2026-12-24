@@ -11,6 +11,7 @@ import SystemE
 import Book4.Defs
 
 namespace Elements.Book4
+open Elements.Book3
 
 theorem proposition_15 : ∀ (o : Point) (α : Circle), o.isCentre α →
   ∃ v : Fin 6 → Point, isRegular 6 v ∧ (∀ i, (v i).onCircle α) ∧

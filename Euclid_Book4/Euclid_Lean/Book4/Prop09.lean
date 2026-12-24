@@ -9,6 +9,7 @@ import SystemE
 import Book4.Defs
 
 namespace Elements.Book4
+open Elements.Book3
 
 theorem proposition_9 : ∀ a b c d : Point, isSquare a b c d →
   ∃ α : Circle, a.onCircle α ∧ b.onCircle α ∧ c.onCircle α ∧ d.onCircle α :=

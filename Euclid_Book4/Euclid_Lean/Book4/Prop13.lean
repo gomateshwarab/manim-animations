@@ -10,6 +10,7 @@ import SystemE
 import Book4.Defs
 
 namespace Elements.Book4
+open Elements.Book3
 
 theorem proposition_13 : ∀ v : Fin 5 → Point, isRegular 5 v →
   ∃ α : Circle, ∀ (i : Fin 5) (L : Line), distinctPointsOnLine (v i) (v (i + 1)) L → touches L α :=

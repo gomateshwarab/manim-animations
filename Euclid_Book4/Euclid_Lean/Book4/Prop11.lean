@@ -10,6 +10,7 @@ import SystemE
 import Book4.Defs
 
 namespace Elements.Book4
+open Elements.Book3
 
 theorem proposition_11 : ∀ α : Circle, ∃ v : Fin 5 → Point, isRegular 5 v ∧ ∀ i, (v i).onCircle α :=
 by

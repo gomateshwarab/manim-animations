@@ -10,6 +10,7 @@ import SystemE
 import Book4.Defs
 
 namespace Elements.Book4
+open Elements.Book3
 
 theorem proposition_10 : ∃ (a b d : Point) (AB BD DA : Line), formTriangle a b d AB BD DA ∧ |(a─b)| = |(a─d)| ∧
   ∠ a:b:d = ∠ b:a:d + ∠ b:a:d ∧ ∠ a:d:b = ∠ b:a:d + ∠ b:a:d :=

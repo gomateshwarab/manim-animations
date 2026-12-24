@@ -10,6 +10,7 @@ import SystemE
 import Book4.Defs
 
 namespace Elements.Book4
+open Elements.Book3
 
 theorem proposition_7 : ∀ α : Circle, ∃ (a b c d : Point) (AB BC CD DA : Line), isSquare a b c d ∧
   distinctPointsOnLine a b AB ∧ distinctPointsOnLine b c BC ∧ distinctPointsOnLine c d CD ∧

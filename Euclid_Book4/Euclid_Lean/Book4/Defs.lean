@@ -1,15 +1,14 @@
 import SystemE
+import Book3.PropDefs
 
-/-! Definitions used by the Book IV statements (Euclid IV, Defs. 3 to 7), written in System E. -/
+/-! Definitions used by the Book IV statements (Euclid IV, Defs. 3 to 7), written in System E.
+`touchesAt` and `hasCentre` are Book III's (`Book3/PropDefs.lean`). -/
 
 namespace Elements.Book4
-
-/-- `L` touches `α` at `p`: they meet at `p` and at no other point (III, Def. 2). -/
-def touchesAt (L : Line) (p : Point) (α : Circle) : Prop :=
-  p.onLine L ∧ p.onCircle α ∧ ∀ q : Point, q.onLine L → q.onCircle α → q = p
+open Elements.Book3
 
 /-- `L` touches `α` (IV, Defs. 4 and 5 ask this of every side). -/
-def touches (L : Line) (α : Circle) : Prop := ∃ p : Point, touchesAt L p α
+def touches (L : Line) (α : Circle) : Prop := ∃ p : Point, touchesAt L α p
 
 /-- Four equal sides and four right angles (I, Def. 22). -/
 def isSquare (a b c d : Point) : Prop :=

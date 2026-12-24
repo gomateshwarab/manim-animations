@@ -1,12 +1,12 @@
 # Builds the Lean 4 companion files of the Euclid films, one job per book:
-#   Euclid_Book1/Euclid_Lean  (Book I, LeanEuclid),  Euclid_Book2/Euclid_Lean  (Book II)  and
-#   Euclid_Book3/Euclid_Lean  (Book III, this series).
+#   Euclid_Book1/Euclid_Lean  (Book I, LeanEuclid),  Euclid_Book2/Euclid_Lean  (Book II),
+#   Euclid_Book3/Euclid_Lean  (Book III, this series),  Euclid_Book4/Euclid_Lean  (Book IV, IV.1 to IV.5 proved).
 # Adapted from LeanEuclid's own CI (pinned cvc5 1.2.1 and z3 4.13.2, smt-portfolio 1.0.0).
 name: Euclid Lean
 
 on:
   push:
-    branches: [main]
+    branches: [main, book4-lean-proofs]
     paths:
       - "Euclid_Book*/Euclid_Lean/**"
       - ".github/workflows/euclid-lean.yml"
@@ -30,6 +30,8 @@ jobs:
           - { dir: Euclid_Book1/Euclid_Lean, lib: Book }
           - { dir: Euclid_Book2/Euclid_Lean, lib: Book2 }
           - { dir: Euclid_Book3/Euclid_Lean, lib: Book3 }
+          # Book IV: IV.6 to IV.16 are statements only, so just the finished files are checked for sorry.
+          - { dir: Euclid_Book4/Euclid_Lean, lib: Book4, proved: "Book3 Book4/Defs.lean Book4/FromBookI.lean Book4/Lemmas.lean Book4/Prop01.lean Book4/Prop02.lean Book4/Prop03.lean Book4/Prop04.lean Book4/Prop05.lean" }
     defaults:
       run:
         working-directory: ${{ matrix.dir }}
@@ -83,7 +85,7 @@ jobs:
         run: lake build ${{ matrix.lib }}
 
       - name: Check no sorry
-        run: "! grep -rn sorry ${{ matrix.lib }}/"
+        run: "! grep -rn sorry ${{ matrix.proved || matrix.lib }}"
 
       - name: Save compiled Lean dependencies
         if: always() && steps.build.outcome != 'skipped' && steps.build.outcome != 'cancelled' && steps.lean-cache.outputs.cache-hit != 'true'

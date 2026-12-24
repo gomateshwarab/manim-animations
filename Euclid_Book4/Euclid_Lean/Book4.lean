@@ -1,4 +1,6 @@
 import Book4.Defs
+import Book4.FromBookI
+import Book4.Lemmas
 import Book4.Prop01
 import Book4.Prop02
 import Book4.Prop03
@@ -15,3 +17,4 @@ import Book4.Prop13
 import Book4.Prop14
 import Book4.Prop15
 import Book4.Prop16
+import Book4.AxiomCheck

@@ -10,6 +10,7 @@ import SystemE
 import Book4.Defs
 
 namespace Elements.Book4
+open Elements.Book3
 
 theorem proposition_6 : ∀ α : Circle, ∃ a b c d : Point,
   a.onCircle α ∧ b.onCircle α ∧ c.onCircle α ∧ d.onCircle α ∧ isSquare a b c d :=
