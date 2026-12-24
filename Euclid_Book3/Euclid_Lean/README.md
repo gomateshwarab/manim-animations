@@ -24,6 +24,24 @@ arcs, segments of circles or sectors as objects. So:
 - `definitions_4_5_film`, `definition_4_slant`, `definitions_8_9_11_film`, `definition_8_moving`, `definition_10_film`
   check the film's small numbers by arithmetic. They check numbers, not the figures.
 
+## Book III's propositions
+
+`Prop01.lean` to `Prop37.lean`, one file for each proposition. `INDEX.csv` gives the status of each.
+
+- **III.1 to III.6 are proved** (no `sorry`). III.5 and III.6 use System E alone, and so does `proposition_2`.
+  III.1, III.3, III.4 and `proposition_2_euclid` also use I.5, I.8, I.16, I.19 or I.26. Book I is a separate Lean
+  project, so these enter as named hypotheses, copied word for word into `FromBookI.lean`.
+- **III.7 to III.37 are statements only.** Each has its theorem statement, the film's proof steps as comments,
+  and `sorry` in place of the proof. Lean accepts the statement but has not checked any proof of it.
+- `Lemmas.lean`: a segment has one midpoint, and one perpendicular at a point of a line (both proved).
+- `PropDefs.lean`: definitions used by the statements of III.6 to III.37 (equal circles, touching, chords).
+- System E has no arcs or areas of segments, so III.24 and III.26 to III.30 are stated by radii, by angles at the
+  centre and by chords. III.35 to III.37 state rectangles as products of lengths. The file headers say so.
+- System E has no axiom that every circle has a centre, so III.1 takes the centre as given and proves that the
+  constructed point is it.
+
+The workflow's "Check no sorry" step fails for Book III until III.7 to III.37 are proved.
+
 ## Build
 
 ```
