@@ -1,19 +1,23 @@
 -- Film: IV.12 Circumscribe a Regular Pentagon About a Circle.mp4   (scene IV12CircumscribePentagon in IV12.py)
--- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: the statement is compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606); the proof is not written.
--- Uses: I.8, I.26, I.47, III.1, III.17, III.18, III.27, IV.11
--- Plan, following the film's steps:
---   Tangents at the corners of the inscribed pentagon (IV.11, III.17); then III.18, I.47, I.8,
---   III.27, I.26.
+-- Proof: written for this series, System E. No unfinished steps.
+-- Status: NOT YET COMPILED
+-- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
+-- Note: System E has no axiom that every circle has a centre, so `hasCentre` is a hypothesis (I. Def. 15).
+-- Note: The film draws tangents at the corners of the pentagon of IV.11. Here the corners are found first, on a larger
+-- Note:       circle, and each side is shown to touch (`ngon_about` in `Shapes.lean`).
 import SystemE
-import Book4.Defs
+import Book4.Prop10
+import Book4.Shapes
+import Mathlib.Tactic.Linarith
 
 namespace Elements.Book4
 open Elements.Book3
 
-theorem proposition_12 : ∀ α : Circle, ∃ v : Fin 5 → Point, isRegular 5 v ∧
-  ∀ (i : Fin 5) (L : Line), distinctPointsOnLine (v i) (v (i + 1)) L → touches L α :=
-by
-  sorry
+theorem proposition_12 (B : BookI) : ∀ α : Circle, hasCentre α → ∃ v : Fin 5 → Point, isRegular 5 v ∧
+    ∀ (i : Fin 5) (L : Line), distinctPointsOnLine (v i) (v (i + 1)) L → touches L α := by
+  rintro α ⟨o, ho⟩
+  obtain ⟨u, q, r, n, h⟩ := fifth B
+  obtain ⟨v, vr, _, vt⟩ := ngon_about B (n := 5) (by decide) ho n h (by decide)
+  exact ⟨v, vr, vt⟩
 
 end Elements.Book4

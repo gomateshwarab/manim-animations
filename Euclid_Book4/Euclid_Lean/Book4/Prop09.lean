@@ -1,18 +1,20 @@
 -- Film: IV.9 Circumscribe a Circle About a Square.mp4   (scene IV9CircleAboutSquare in IV9.py)
--- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: the statement is compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606); the proof is not written.
--- Uses: I.6, I.8
--- Plan, following the film's steps:
---   Diagonals; corners halved (I.8); equal lines (I.6).
+-- Proof: written for this series, System E. No unfinished steps.
+-- Status: NOT YET COMPILED
+-- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
+-- Note: The film halves the corners (I.8, I.6). Here the right angles at two opposite corners stand on the diagonal as
+-- Note:       diameter (III.31), so its middle is the centre.
 import SystemE
-import Book4.Defs
+import Book4.Shapes
+import Mathlib.Tactic.Linarith
 
 namespace Elements.Book4
 open Elements.Book3
 
-theorem proposition_9 : ∀ a b c d : Point, isSquare a b c d →
-  ∃ α : Circle, a.onCircle α ∧ b.onCircle α ∧ c.onCircle α ∧ d.onCircle α :=
-by
-  sorry
+theorem proposition_9 (B : BookI) : ∀ a b c d : Point, isSquare a b c d →
+    ∃ α : Circle, a.onCircle α ∧ b.onCircle α ∧ c.onCircle α ∧ d.onCircle α := by
+  intro a b c d h
+  obtain ⟨_, α, _, ha, hb, hc, hd, _⟩ := square_centre B h
+  exact ⟨α, ha, hb, hc, hd⟩
 
 end Elements.Book4

@@ -1,12 +1,12 @@
 # Builds the Lean 4 companion files of the Euclid films, one job per book:
 #   Euclid_Book1/Euclid_Lean  (Book I, LeanEuclid),  Euclid_Book2/Euclid_Lean  (Book II),
-#   Euclid_Book3/Euclid_Lean  (Book III, this series),  Euclid_Book4/Euclid_Lean  (Book IV, IV.1 to IV.5 proved).
+#   Euclid_Book3/Euclid_Lean  (Book III, this series),  Euclid_Book4/Euclid_Lean  (Book IV, this series).
 # Adapted from LeanEuclid's own CI (pinned cvc5 1.2.1 and z3 4.13.2, smt-portfolio 1.0.0).
 name: Euclid Lean
 
 on:
   push:
-    branches: [main, book4-lean-proofs]
+    branches: [main, book4-lean-6-16]
     paths:
       - "Euclid_Book*/Euclid_Lean/**"
       - ".github/workflows/euclid-lean.yml"
@@ -30,8 +30,7 @@ jobs:
           - { dir: Euclid_Book1/Euclid_Lean, lib: Book }
           - { dir: Euclid_Book2/Euclid_Lean, lib: Book2 }
           - { dir: Euclid_Book3/Euclid_Lean, lib: Book3 }
-          # Book IV: IV.6 to IV.16 are statements only, so just the finished files are checked for sorry.
-          - { dir: Euclid_Book4/Euclid_Lean, lib: Book4, proved: "Book3 Book4/Defs.lean Book4/FromBookI.lean Book4/Lemmas.lean Book4/Prop01.lean Book4/Prop02.lean Book4/Prop03.lean Book4/Prop04.lean Book4/Prop05.lean" }
+          - { dir: Euclid_Book4/Euclid_Lean, lib: Book4, proved: "Book3 Book4" }
     defaults:
       run:
         working-directory: ${{ matrix.dir }}

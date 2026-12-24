@@ -1,18 +1,22 @@
 -- Film: IV.11 Inscribe a Regular Pentagon in a Circle.mp4   (scene IV11InscribePentagon in IV11.py)
--- Proof: written for this series, System E. STATEMENT ONLY: the proof is still `sorry`.
--- Status: the statement is compiled with Lean 4.19.0 on 2026-12-25 (GitHub Actions, workflow euclid-lean.yml, run 51647164606); the proof is not written.
--- Uses: I.9, III.26, III.27, III.29, IV.2, IV.10
--- Plan, following the film's steps:
---   Triangle of IV.10 inscribed (IV.2), base angles bisected (I.9), arcs (III.26), chords
---   (III.29), angles (III.27).
+-- Proof: written for this series, System E. No unfinished steps.
+-- Status: NOT YET COMPILED
+-- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
+-- Note: System E has no axiom that every circle has a centre, so `hasCentre` is a hypothesis (I. Def. 15).
+-- Note: The film draws the triangle of IV.10 in the circle and halves its base angles. Here the base angle itself, a fifth
+-- Note:       of four right angles, is set out five times round the centre.
 import SystemE
-import Book4.Defs
+import Book4.Prop10
+import Mathlib.Tactic.Linarith
 
 namespace Elements.Book4
 open Elements.Book3
 
-theorem proposition_11 : ∀ α : Circle, ∃ v : Fin 5 → Point, isRegular 5 v ∧ ∀ i, (v i).onCircle α :=
-by
-  sorry
+theorem proposition_11 (B : BookI) : ∀ α : Circle, hasCentre α →
+    ∃ v : Fin 5 → Point, isRegular 5 v ∧ ∀ i, (v i).onCircle α := by
+  rintro α ⟨o, ho⟩
+  obtain ⟨u, q, r, n, h⟩ := fifth B
+  obtain ⟨v, vr, on, _⟩ := ngon B (n := 5) (by decide) ho n h (by decide)
+  exact ⟨v, vr, on⟩
 
 end Elements.Book4
