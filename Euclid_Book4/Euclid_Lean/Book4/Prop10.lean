@@ -1,6 +1,6 @@
 -- Film: IV.10 Isosceles Triangle Base Angles Twice the Apex.mp4   (scene IV10GoldenTriangle in IV10.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 24 Dec 2026 (GitHub Actions, workflow euclid-lean.yml, run 51655439785)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
 -- Note: The steps are Euclid's and the film's. II.11 is proved here as a construction (`golden_cut`), because Book II is a
 -- Note:       separate Lean project.

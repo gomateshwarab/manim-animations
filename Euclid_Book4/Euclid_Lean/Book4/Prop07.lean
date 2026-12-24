@@ -1,6 +1,6 @@
 -- Film: IV.7 Circumscribe a Square About a Circle.mp4   (scene IV7CircumscribeSquare in IV7.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 24 Dec 2026 (GitHub Actions, workflow euclid-lean.yml, run 51655439785)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
 -- Note: System E has no axiom that every circle has a centre, so `hasCentre` is a hypothesis (I. Def. 15).
 -- Note: The film draws tangents at the ends of two diameters. Here the corners are found first, on a larger circle, and

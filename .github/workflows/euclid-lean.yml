@@ -6,7 +6,7 @@ name: Euclid Lean
 
 on:
   push:
-    branches: [main, book4-lean-6-16]
+    branches: [main]
     paths:
       - "Euclid_Book*/Euclid_Lean/**"
       - ".github/workflows/euclid-lean.yml"

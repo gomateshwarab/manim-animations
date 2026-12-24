@@ -1,6 +1,6 @@
 -- Film: IV.8 Inscribe a Circle in a Square.mp4   (scene IV8CircleInSquare in IV8.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 24 Dec 2026 (GitHub Actions, workflow euclid-lean.yml, run 51655439785)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
 -- Note: The film finds the centre from parallels through the middles of two sides. Here it is the middle of a diagonal,
 -- Note:       and the sides are equally far from it because they are equal chords (III.14).

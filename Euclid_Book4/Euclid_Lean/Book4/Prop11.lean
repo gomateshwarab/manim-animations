@@ -1,6 +1,6 @@
 -- Film: IV.11 Inscribe a Regular Pentagon in a Circle.mp4   (scene IV11InscribePentagon in IV11.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 24 Dec 2026 (GitHub Actions, workflow euclid-lean.yml, run 51655439785)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
 -- Note: System E has no axiom that every circle has a centre, so `hasCentre` is a hypothesis (I. Def. 15).
 -- Note: The film draws the triangle of IV.10 in the circle and halves its base angles. Here the base angle itself, a fifth

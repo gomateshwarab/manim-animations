@@ -1,6 +1,6 @@
 -- Film: IV.15 Inscribe a Regular Hexagon in a Circle.mp4   (scene IV15Hexagon in IV15.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 24 Dec 2026 (GitHub Actions, workflow euclid-lean.yml, run 51655439785)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
 -- Note: The film draws a second circle with the same radius. Here the angle of an equal-sided triangle (I.1) is set out six
 -- Note:       times round the centre, and the side is shown to equal the radius (I.32, I.6).

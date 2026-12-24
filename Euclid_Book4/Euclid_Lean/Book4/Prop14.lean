@@ -1,6 +1,6 @@
 -- Film: IV.14 Circumscribe a Circle About a Regular Pentagon.mp4   (scene IV14CircleAboutPentagon in IV14.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 24 Dec 2026 (GitHub Actions, workflow euclid-lean.yml, run 51655439785)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
 -- Note: The circle through three corners (IV.5) is shown to pass through the other two (`next_corner` in `Shapes.lean`).
 import SystemE

@@ -226,7 +226,6 @@ theorem step (B : BookI) {o a p x u q r : Point} {N : Line} {α : Circle} {s : �
       | exact Or.inr (Or.inl (Or.inl (by linarith)))
       | exact Or.inr (Or.inl (Or.inr (by linarith)))
       | exact Or.inr (Or.inr (by linarith))
-      | (exfalso; linarith [r1.1, r1.2, r2.1, r2.2])
   rcases good with g | g | g
   · exact ⟨y, t, hy, ht, g⟩
   · exact ⟨y', t', hy', ht', g⟩

@@ -1,6 +1,6 @@
 -- Film: IV.13 Inscribe a Circle in a Regular Pentagon.mp4   (scene IV13CircleInPentagon in IV13.py)
 -- Proof: written for this series, System E. No unfinished steps.
--- Status: NOT YET COMPILED
+-- Status: compiled with Lean 4.19.0 on 24 Dec 2026 (GitHub Actions, workflow euclid-lean.yml, run 51655439785)
 -- Note: the Book I results used are one named hypothesis, `B : BookI`; see `Book3/FromBookI.lean`.
 -- Note: The centre comes from IV.14, and the sides are equally far from it because they are equal chords (III.14). The film
 -- Note:       goes the other way: it halves two angles and drops perpendiculars.
