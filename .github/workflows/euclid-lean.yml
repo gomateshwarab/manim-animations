@@ -3,6 +3,8 @@
 #   Euclid_Book3/Euclid_Lean  (Book III, this series),  Euclid_Book4/Euclid_Lean  (Book IV, this series),
 #   Euclid_Book5/Euclid_Lean  (Book V, this series; plain Lean, so it has its own job without Mathlib or solvers).
 # Adapted from LeanEuclid's own CI (pinned cvc5 1.2.1 and z3 4.13.2, smt-portfolio 1.0.0).
+# Only the books whose Lean files changed are built (.github/scripts/changed_books.py). Within a book, the saved .lake folder
+# means that only the changed files, and the files that import them, are compiled again. To build every book, use "Run workflow".
 name: Euclid Lean
 
 on:
@@ -11,6 +13,7 @@ on:
     paths:
       - "Euclid_Book*/Euclid_Lean/**"
       - ".github/workflows/euclid-lean.yml"
+      - ".github/scripts/changed_books.py"
   pull_request:
     paths:
       - "Euclid_Book*/Euclid_Lean/**"
@@ -20,18 +23,37 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Find changed books
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      books: ${{ steps.pick.outputs.books }}
+      plain: ${{ steps.pick.outputs.plain }}
+    steps:
+      # full history, but no films: only the script's own folder is downloaded
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
+
+      - name: Compare with the previous push
+        id: pick
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 .github/scripts/changed_books.py "$BEFORE" "$GITHUB_SHA"
+
   build:
+    needs: changes
+    if: needs.changes.outputs.books != '[]'
     name: Build ${{ matrix.lib }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { dir: Euclid_Book1/Euclid_Lean, lib: Book }
-          - { dir: Euclid_Book2/Euclid_Lean, lib: Book2 }
-          - { dir: Euclid_Book3/Euclid_Lean, lib: Book3 }
-          - { dir: Euclid_Book4/Euclid_Lean, lib: Book4, proved: "Book3 Book4" }
+        include: ${{ fromJSON(needs.changes.outputs.books) }}
     defaults:
       run:
         working-directory: ${{ matrix.dir }}
@@ -96,6 +118,8 @@ jobs:
 
   # Book V is about magnitudes, not figures: no System E, no Mathlib, no SMT solvers.
   build-plain:
+    needs: changes
+    if: needs.changes.outputs.plain == 'true'
     name: Build Book5
     runs-on: ubuntu-24.04
     timeout-minutes: 20
