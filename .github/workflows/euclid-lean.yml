@@ -1,6 +1,7 @@
 # Builds the Lean 4 companion files of the Euclid films, one job per book:
 #   Euclid_Book1/Euclid_Lean  (Book I, LeanEuclid),  Euclid_Book2/Euclid_Lean  (Book II),
-#   Euclid_Book3/Euclid_Lean  (Book III, this series),  Euclid_Book4/Euclid_Lean  (Book IV, this series).
+#   Euclid_Book3/Euclid_Lean  (Book III, this series),  Euclid_Book4/Euclid_Lean  (Book IV, this series),
+#   Euclid_Book5/Euclid_Lean  (Book V, this series; plain Lean, so it has its own job without Mathlib or solvers).
 # Adapted from LeanEuclid's own CI (pinned cvc5 1.2.1 and z3 4.13.2, smt-portfolio 1.0.0).
 name: Euclid Lean
 
@@ -92,3 +93,27 @@ jobs:
         with:
           path: ${{ matrix.dir }}/.lake
           key: ${{ steps.lean-cache.outputs.cache-primary-key }}
+
+  # Book V is about magnitudes, not figures: no System E, no Mathlib, no SMT solvers.
+  build-plain:
+    name: Build Book5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Euclid_Book5/Euclid_Lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Book5
+        run: |
+          elan toolchain install "$(cat lean-toolchain)"
+          lake build Book5
+
+      - name: Check no sorry
+        run: "! grep -rn sorry Book5"

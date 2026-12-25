@@ -13,4 +13,4 @@ makes them greater). It needs neither Mathlib nor the SMT solvers. Build it with
   since the two are different types.
 
 A proof here covers the statements, not the film's captions or figures.
-This folder is not yet in `.github/workflows/euclid-lean.yml`.
+GitHub Actions builds it on every push that changes a Lean folder (`.github/workflows/euclid-lean.yml`, job `Build Book5`).
