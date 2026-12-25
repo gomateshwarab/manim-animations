@@ -13,7 +13,10 @@ BOOKS = {
     3: {"dir": "Euclid_Book3/Euclid_Lean", "lib": "Book3"},
     4: {"dir": "Euclid_Book4/Euclid_Lean", "lib": "Book4", "proved": "Book3 Book4"},
 }
-PLAIN = 5                                       # no Mathlib: the `build-plain` job
+PLAIN = {                                       # no Mathlib: the `build-plain` job
+    5: {"dir": "Euclid_Book5/Euclid_Lean", "lib": "Book5"},
+    6: {"dir": "Euclid_Book6/Euclid_Lean", "lib": "Book6"},
+}
 SHARED = (".github/workflows/euclid-lean.yml", ".github/scripts/changed_books.py")
 
 
@@ -34,8 +37,8 @@ def changed(before, after):
 
 got = changed(*(sys.argv[1:3] if len(sys.argv) > 2 else ("", "")))
 books = [b for n, b in BOOKS.items() if got is None or n in got]
-plain = got is None or PLAIN in got
-if got and (unknown := got - set(BOOKS) - {PLAIN}):
+plain = [b for n, b in PLAIN.items() if got is None or n in got]
+if got and (unknown := got - set(BOOKS) - set(PLAIN)):
     sys.exit(f"Book {sorted(unknown)} has Lean files but no build job: add it to changed_books.py")
 out = f"books={json.dumps(books)}\nplain={json.dumps(plain)}\n"
 print(out, end="")
